@@ -7,7 +7,7 @@ summarized as one-liners.
 <!-- transcript-session: 4a573503-f8ff-45ce-b572-a0141178a24a | 2026-11-13T06:10:12.899Z -->
 ## Session `4a573503` — 2026-11-13 06:10:12
 
-*5 user turns. Tool outputs and reasoning omitted.*
+*11 user turns. Tool outputs and reasoning omitted.*
 
 **User:**
 Okay, let's start. Before we do anything. Give me a bird's eye view of this assignment. What are we doing, How will we do it, why are we doing it where are we doing it how long will we do it for
@@ -103,5 +103,116 @@ Laurice Jimu
 **Claude:**
 - 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/WRITEUP.md
 - 🔧 `Bash` — Show the header, write the transcript, commit
+Setup is done. The top of `WRITEUP.md` now reads:
+
+```
+**Name:** Laurice Jimu
+**Date:** 2026-11-13
+```
+
+That's committed as `Name and date`, with this session saved to `TRANSCRIPT.md`.
+
+**Part 0 is current.** You give three predictions, each with a reason, before any analysis runs. I'll write each one into its slot word for word.
+
+First prediction: pick a movie you know well. What do you think its three most-used tags are, and why?
+
+**User:**
+Creed II (2018), Three most used tags are "boxing drama"- Because the movie is about a boxer and primarily the sport and how he navigates life in and outside of the ring, "Michael B. Jordan" - Because he is the main actor and a very well known popular figure, "Creed" - Because it's the name of the movie and part of a franchise. It's probably one of the most distinguishable things about the movie. 
+
+Before you commit this, is this what I understand about what tags are or are we talking about other things
+
+**Claude:**
+Your understanding is right. On MovieLens, a tag is a short piece of free text a user attaches to a movie. There's no fixed list to choose from: people type whatever words they want. Each time one person adds one tag to one movie, that counts as one use. "Most-used" means the tag strings that were added the most times on that movie.
+
+I haven't looked at any of the data, so this says nothing about which tags Creed II actually has.
+
+I wrote your prediction into the two slots. I split your message between them, keeping your words and only fixing capitals and punctuation:
+
+```
+**(1) A movie you know well, and what its three most-used tags will be:** Creed II (2018). Three most used tags are "boxing drama", "Michael B. Jordan", "Creed".
+
+**(1) Why you think so:** "boxing drama" because the movie is about a boxer and primarily the sport and how he navigates life in and outside of the ring. "Michael B. Jordan" because he is the main actor and a very well known popular figure. "Creed" because it's the name of the movie and part of a franchise. It's probably one of the most distinguishable things about the movie.
+```
+
+Nothing is committed yet. The commit happens after all three predictions.
+
+Second prediction: out of every 100 people who rated movies here, how many ever added a tag, and why do you think so?
+- 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/WRITEUP.md
+The edit went through, so the two lines above are what's now in `WRITEUP.md`.
+
+Your second prediction is next: out of every 100 people who rated movies here, how many ever added a tag, and why?
+
+**User:**
+If that's the case instead of Boxing Drama just make it boxing
+
+**Claude:**
+- 🔧 `Bash` — Replace the tag in both prediction slots and show them
+I changed it in both slots. They now read:
+
+```
+**(1) A movie you know well, and what its three most-used tags will be:** Creed II (2018). Three most used tags are "boxing", "Michael B. Jordan", "Creed".
+
+**(1) Why you think so:** "boxing" because the movie is about a boxer and primarily the sport and how he navigates life in and outside of the ring. "Michael B. Jordan" because he is the main actor and a very well known popular figure. "Creed" because it's the name of the movie and part of a franchise. It's probably one of the most distinguishable things about the movie.
+```
+
+Your second prediction is next: out of every 100 people who rated movies here, how many ever added a tag, and why?
+
+**User:**
+Where did they rate these movies
+
+**Claude:**
+- 🔧 `Bash` — Find where the data README says the ratings came from
+- 🔧 `Bash` — Show the opening of the data README
+- 🔧 `Bash` — Find the data source line in the MovieLens license file
+They rated them on **MovieLens** (movielens.org), a movie recommendation site run by GroupLens Research at the University of Minnesota. `data/LICENSE.txt`, line 4, says:
+
+> "This dataset (ml-32m) describes 5-star rating and free-text tagging activity from MovieLens, a movie recommendation service."
+
+The ratings and the tags come from the same site and the same users. Line 6 says these users "were selected at random," and that every one of them "had rated at least 20 movies." Your repo holds a cut-down subset of that dataset, built by `data/make_compact.py`. Part 1 asks you to look at how it was cut.
+
+You'll make your own MovieLens account in Part 2. You can do that any time before Part 2 is committed.
+
+So, for your second prediction: out of every 100 people who rated movies here, how many ever added a tag, and why?
+
+**User:**
+I predict a low number of people actually added a tag, perhaps 21 in every 100 people ever added a tag. The reason I think so is because the website itself is designed in a way that adding a tag requires a user to scroll down past some text describing the movie which most people who would be ranking movies probably wouldn't do. The reason it's not lower than 21 though is because this dataset is coming from people who have ranked at least 20 movies so they've interacted with this site over a longer period of time and hence have explored a bit more what the site is about and probably want the maximum experience they could get out of it and so use all the features.
+
+**Claude:**
+- 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/WRITEUP.md
+I wrote your second prediction in unchanged, split across its two slots:
+
+```
+**(2) Out of every 100 people who rated movies here, how many ever added a tag?** I predict a low number of people actually added a tag, perhaps 21 in every 100 people ever added a tag.
+
+**(2) Why you think so:** The reason I think so is because the website itself is designed in a way that adding a tag requires a user to scroll down past some text describing the movie which most people who would be ranking movies probably wouldn't do. The reason it's not lower than 21 though is because this dataset is coming from people who have ranked at least 20 movies so they've interacted with this site over a longer period of time and hence have explored a bit more what the site is about and probably want the maximum experience they could get out of it and so use all the features.
+```
+
+Third prediction: can one person's tags take over a movie's tag list? Answer yes or no, and say why.
+
+**User:**
+It depends, If this person is the only one to put a tag on the movie then absolutely yes, the population size of the tags is so small that any addition means the tag is taken over. Also, yes if they are the first person to put tags and they put the first 30 tags leaving little room for other contributors to come up with tags that can describe the movie too. So actually my answer is yes, it's possible.
+
+**Claude:**
+- 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/WRITEUP.md
+I wrote your third prediction in, split across its two slots. Your closing sentence went into the answer slot. The only change is a lowercase "if":
+
+```
+**(3) Can one person's tags take over a movie's tag list? Yes or no:** So actually my answer is yes, it's possible.
+
+**(3) Why you think so:** It depends, if this person is the only one to put a tag on the movie then absolutely yes, the population size of the tags is so small that any addition means the tag is taken over. Also, yes if they are the first person to put tags and they put the first 30 tags leaving little room for other contributors to come up with tags that can describe the movie too.
+```
+
+All three predictions are now in `WRITEUP.md`, which finishes Part 0. Once they're committed they're locked in, and any later thought gets labelled as a later thought.
+
+Shall I run the checkpoint and commit them as `Part 0 predictions`?
+
+**User:**
+Yes
+
+**Claude:**
+- 🔧 `Skill` — checkpoint
+- 🔧 `Bash` — Run the full check
+- 🔧 `Read` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/WRITEUP.md
+- 🔧 `Bash` — Write the transcript and commit Part 0
 
 <!-- end-session: 4a573503-f8ff-45ce-b572-a0141178a24a -->
