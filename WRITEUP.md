@@ -12,17 +12,17 @@ here; the words are yours.
 Give these to Claude before any analysis runs. One sentence each, plus one sentence on why you
 think so.
 
-**(1) A movie you know well, and what its three most-used tags will be:** XXXX
+**(1) A movie you know well, and what its three most-used tags will be:** Creed II (2018). Three most used tags are "boxing", "Michael B. Jordan", "Creed".
 
-**(1) Why you think so:** XXXX
+**(1) Why you think so:** "boxing" because the movie is about a boxer and primarily the sport and how he navigates life in and outside of the ring. "Michael B. Jordan" because he is the main actor and a very well known popular figure. "Creed" because it's the name of the movie and part of a franchise. It's probably one of the most distinguishable things about the movie.
 
-**(2) Out of every 100 people who rated movies here, how many ever added a tag?** XXXX
+**(2) Out of every 100 people who rated movies here, how many ever added a tag?** I predict a low number of people actually added a tag, perhaps 21 in every 100 people ever added a tag.
 
-**(2) Why you think so:** XXXX
+**(2) Why you think so:** The reason I think so is because the website itself is designed in a way that adding a tag requires a user to scroll down past some text describing the movie which most people who would be ranking movies probably wouldn't do. The reason it's not lower than 21 though is because this dataset is coming from people who have ranked at least 20 movies so they've interacted with this site over a longer period of time and hence have explored a bit more what the site is about and probably want the maximum experience they could get out of it and so use all the features.
 
-**(3) Can one person's tags take over a movie's tag list? Yes or no:** XXXX
+**(3) Can one person's tags take over a movie's tag list? Yes or no:** So actually my answer is yes, it's possible.
 
-**(3) Why you think so:** XXXX
+**(3) Why you think so:** It depends, if this person is the only one to put a tag on the movie then absolutely yes, the population size of the tags is so small that any addition means the tag is taken over. Also, yes if they are the first person to put tags and they put the first 30 tags leaving little room for other contributors to come up with tags that can describe the movie too.
 
 ## Part 1. Whose data is this?
 
