@@ -28,17 +28,17 @@ think so.
 
 Code: `part1_data.py`.
 
-**My rule for cutting 32 million ratings to 5 million** (written before reading `data/make_compact.py`)**:** XXXX
+**My rule for cutting 32 million ratings to 5 million** (written before reading `data/make_compact.py`)**:** I would probably do a random selection of 15.6 percent of the 32 million ratings. The reason I would randomly select these is to hopefully get a representative sample of the full dataset. Also the overall picture of the data stays intact and there is lower variance since ratings are sampled independently.
 
-**One rule I considered and rejected, and why:** XXXX
+**One rule I considered and rejected, and why:** What I considered and dropped was only selecting a percentage of the users then taking that small number of users' ratings, adding users until their total reached 5 million, I ended up declining this but not for a great reason, only because I thought the option I chose was better. The reason I chose not to do this is because we would lose most of the users there because what if a few users have lots of ratings, this would affect the overall diversity in taste of the movies. I also think that would mean movie coverage would fall drastically because a niche movie with say 5 ratings has a much higher chance of disappearing compared to one with 10000 ratings.
 
-**One interesting thing from `data/README.md`:** XXXX
+**One interesting thing from `data/README.md`:** I find that fascinating that the taggers were kept in full, that makes sense though because it allows us to play with that data more!
 
-**How the script's rule differs from mine, and what each keeps that the other drops:** XXXX
+**How the script's rule differs from mine, and what each keeps that the other drops:** The script is different in that it's a lot more thoughtful in how it determines what stays and what goes, particularly the most popular 4,000 movies and all the taggers whereas mine is just random cut, nothing specific stays or goes. My rule keeps at least some of the niche movies that are outside the top 4,000 as well as the lighter movie raters that have less than 20 ratings whereas this one drops it. The compact script keeps almost all taggers and the majority of tag applications whereas mine is random so we might end up with just 15.6 percent of them.
 
-**First check. Which of Claude's numbers, the different route you took, and whether it matched** (one good target: 6 tags are the literal text `NA`, which pandas drops unless told not to)**:** XXXX
+**First check. Which of Claude's numbers, the different route you took, and whether it matched** (one good target: 6 tags are the literal text `NA`, which pandas drops unless told not to)**:** For my check of the 6 literal NA tag rows, I read data/tags.csv.gz using Python's gzip and csv modules and counted rows where the tag column equaled "NA" instead of using pandas read_csv. Both checks matched, 6 and 14,019.
 
-**Second check. Which of Claude's numbers, the different route you took, and whether it matched:** XXXX
+**Second check. Which of Claude's numbers, the different route you took, and whether it matched:** To check the 14,019 distinct tagging users, I just opened data/tags.csv.gz with Python's gzip, dumped every userId into a set instead of using pandas. Both checks matched, 6 and 14,019.
 
 ## Part 2. What tags best describe a movie?
 
