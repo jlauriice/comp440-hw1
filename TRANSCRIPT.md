@@ -7,7 +7,7 @@ summarized as one-liners.
 <!-- transcript-session: 4a573503-f8ff-45ce-b572-a0141178a24a | 2026-11-13T06:10:12.899Z -->
 ## Session `4a573503` — 2026-11-13 06:10:12
 
-*11 user turns. Tool outputs and reasoning omitted.*
+*31 user turns. Tool outputs and reasoning omitted.*
 
 **User:**
 Okay, let's start. Before we do anything. Give me a bird's eye view of this assignment. What are we doing, How will we do it, why are we doing it where are we doing it how long will we do it for
@@ -214,5 +214,439 @@ Yes
 - 🔧 `Bash` — Run the full check
 - 🔧 `Read` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/WRITEUP.md
 - 🔧 `Bash` — Write the transcript and commit Part 0
+Part 0 is committed as `Part 0 predictions`.
+
+The checkpoint found everything in place:
+- **`run_all.py`:** the only missing item in the parts you've reached was this commit. (It exits with code 1 because later parts are still blank.)
+- **Part 0 slots:** all six are filled, and each why gives a reason rather than repeating the choice.
+- **Transcript:** "1 session(s) found; this session in TRANSCRIPT.md: yes."
+
+One thing to know: the log also shows an `Update TRANSCRIPT.md` commit just before mine, and I didn't make it. Something on your setup committed the transcript automatically. It doesn't affect your work.
+
+**Part 1 is current.** It starts with your own rule, before you read anything about how the data was actually cut. The full MovieLens dataset has 32 million ratings, and this repo keeps 5 million. If you were doing the cutting, what rule would you use, and why?
+
+**User:**
+can we pause her e
+
+**Claude:**
+Yes, this is a good place to stop. Everything is committed, so nothing is lost.
+
+When you come back, start Claude in this repo and we'll pick up at Part 1: your rule for cutting 32 million ratings to 5 million, and why.
+
+Your commits are only on this computer so far. Do you want me to push them to GitHub before you go?
+
+**User:**
+always push to github
+
+**Claude:**
+- 🔧 `Bash` — Push commits to GitHub
+- 🔧 `Write` — /Users/laurice/.claude/projects/-Users-laurice-Documents-Collective-Intelligence-comp440-hw1/memo...
+- 🔧 `Write` — /Users/laurice/.claude/projects/-Users-laurice-Documents-Collective-Intelligence-comp440-hw1/memo...
+Your work is pushed to GitHub, up to `Part 0 predictions`.
+
+I've saved your preference. From now on I'll push straight after every commit without asking. Commits still need your yes.
+
+When you come back, we'll start Part 1 with your rule for cutting 32 million ratings down to 5 million, and why.
+
+**User:**
+okay, where are we and what do we need to do
+
+**Claude:**
+- 🔧 `Bash` — Show recent commits, status, and template updates
+- 🔧 `Read` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/WRITEUP.md
+We're on **Part 1, "Whose data is this?"** Part 0 is committed and pushed. The template has no new changes, and nothing is uncommitted.
+
+Part 1 has four steps, in this order:
+
+1. **Your own rule** for cutting the 32 million ratings down to 5 million, plus one rule you considered and rejected. This comes before you read anything about how the cut was actually made.
+2. **Read** `data/README.md` and `data/make_compact.py`. Then tell me one interesting thing you found, and how the script's rule differs from yours.
+3. **I write `part1_data.py`**. It reports how much data there is, how ratings and tags are spread across people and movies, and the top tags counted two ways.
+4. **You check two of my numbers** by a different route, and tell me whether they matched.
+
+That's six slots in `WRITEUP.md`, all blank so far.
+
+So, step 1: if you had to cut 32 million ratings to 5 million, what rule would you use, and why?
+
+**User:**
+how many hours is this assignment set to take
+
+**Claude:**
+Nothing in the repo sets a number of hours. I checked the README last session, and the template hasn't changed since.
+
+My earlier rough guess, based only on how many steps each part has, was:
+
+| Part | Rough guess |
+|---|---|
+| 0 | 30–45 min (done) |
+| 1 | 1.5–2.5 h |
+| 2 | 5–8 h |
+| 3 | 4–6 h |
+| 4 | 30–60 min |
+
+That's about 12–18 hours in total, with roughly 11–17 left. For an official figure, ask your instructor or in `#comp440-f26`.
+
+The README's due date was Oct 1, and it's now December. If you're working to a different deadline, it's worth confirming it.
+
+Ready for step 1? If you were cutting 32 million ratings to 5 million, what rule would you use, and why?
+
+**User:**
+<ide_opened_file>The user opened the file /Users/laurice/Documents/Collective Intelligence/comp440-hw1/WRITEUP.md in the IDE. This may or may not be related to the current task.</ide_opened_file>
+
+okay what's next
+
+**Claude:**
+- 🔧 `Bash` — Show recent commits, status, and template updates
+- 🔧 `Read` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/WRITEUP.md
+Nothing has changed since last time. Part 1 is still current, its six slots are blank, and the template has no updates.
+
+**Next: your own rule for cutting the data.** You give it before reading how the real cut was made, so your thinking isn't anchored by theirs.
+
+Some facts to work from, quoted from `data/LICENSE.txt`, line 4. The full dataset has:
+- 32,000,204 ratings
+- 2,000,072 tag applications
+- 87,585 movies
+- 200,948 users
+
+You need to get to about 5 million ratings, roughly one in six. Some questions to think through: what you would keep, what you would throw away, and what Parts 2 and 3 will need from the data.
+
+There's no right answer. What's graded is that you have a rule and a reason for it.
+
+What rule would you use to cut 32 million ratings to 5 million, and why?
+
+**User:**
+do I put my rule here? 
+
+I would probably do a random selection of 15.6 percent of the 32 million ratings. The reason I would randomly select these is to hopefully get a representative sample of the full dataset. 
+
+What I considered and dropped was only selecting a percentage of the users then taking that small number of users' ratings, adding users until their total reached 5 million, I ended up declining this but not for a great reason, only because I thought the option I chose was better
+
+**Claude:**
+Yes. Telling me here is how it works: I write your words into the file. I've put both answers in unchanged:
+- 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/WRITEUP.md
+```
+**My rule for cutting 32 million ratings to 5 million** (written before reading `data/make_compact.py`)**:** I would probably do a random selection of 15.6 percent of the 32 million ratings. The reason I would randomly select these is to hopefully get a representative sample of the full dataset.
+
+**One rule I considered and rejected, and why:** What I considered and dropped was only selecting a percentage of the users then taking that small number of users' ratings, adding users until their total reached 5 million, I ended up declining this but not for a great reason, only because I thought the option I chose was better.
+```
+
+The only thing I added is the full stop at the end.
+
+One flag about the rejected-rule slot. The rubric gives 30 points to decisions, and it wants every rejected alternative to come with a reason. Right now that slot says you preferred the other option, but not what makes the user-based rule worse.
+
+You can leave it as it is, since it's an honest answer. Or you can say what each rule would keep or lose for a single user or a single movie.
+
+Do you want to add a reason there, or keep it as written?
+
+**User:**
+The reason I chose not to do this is because we would lose most of the users there because what if a few users have lots of ratings, this would affect the overall diversity in taste of the movies. I also think that would mean movie coverage would fall drastically because a nich movie with say 5 ratings has a much higher chance of disappearing compared to one with 10000 ratings
+
+**Claude:**
+- 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/WRITEUP.md
+I added your reason to the end of that slot. The only change is fixing "nich" to "niche". It now reads:
+
+```
+**One rule I considered and rejected, and why:** What I considered and dropped was only selecting a percentage of the users then taking that small number of users' ratings, adding users until their total reached 5 million, I ended up declining this but not for a great reason, only because I thought the option I chose was better. The reason I chose not to do this is because we would lose most of the users there because what if a few users have lots of ratings, this would affect the overall diversity in taste of the movies. I also think that would mean movie coverage would fall drastically because a niche movie with say 5 ratings has a much higher chance of disappearing compared to one with 10000 ratings.
+```
+
+Your rule is now on record, so **step 2** is reading how the cut was actually made. Read these two files:
+- [data/README.md](data/README.md)
+- [data/make_compact.py](data/make_compact.py)
+
+Then come back with two things:
+1. One thing you found interesting.
+2. How the script's rule differs from yours, and what each rule keeps that the other drops.
+
+If any line of the script is unclear, ask and I'll tell you what it does.
+
+Tell me when you've read them.
+
+**User:**
+Can you add to my reason for picking my method that also the overall picture of the data stays intact and there is lower variance since ratings are sampled independently
+
+**Claude:**
+- 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/WRITEUP.md
+I added your sentence to the end of the rule slot. The only changes are a capital "A" and a full stop. It now reads:
+
+```
+**My rule for cutting 32 million ratings to 5 million** (written before reading `data/make_compact.py`)**:** I would probably do a random selection of 15.6 percent of the 32 million ratings. The reason I would randomly select these is to hopefully get a representative sample of the full dataset. Also the overall picture of the data stays intact and there is lower variance since ratings are sampled independently.
+```
+
+Next is still step 2. Read [data/README.md](data/README.md) and [data/make_compact.py](data/make_compact.py), and ask me about any line that's unclear.
+
+When you've read them, tell me one interesting thing you found, and how the script's rule differs from yours.
+
+**User:**
+<ide_opened_file>The user opened the file /Users/laurice/Documents/Collective Intelligence/comp440-hw1/data/README.md in the IDE. This may or may not be related to the current task.</ide_opened_file>
+
+explain what the happens to the taggers , are they getting some sort of favor?
+
+**Claude:**
+- 🔧 `Bash` — Show the data README and the build script
+Yes. Taggers get special treatment, at step 4 of the build. Here is what the code does, line by line, in [make_compact.py:179-201](data/make_compact.py#L179-L201).
+
+1. It first keeps only "eligible" users, meaning people with at least 20 ratings on the 4,000 kept movies.
+2. `tagger_ids = pd.Index(t_top.userId.unique())` lists everyone who put at least one tag on a kept movie.
+3. It splits the eligible users into two groups: taggers (`tagger_counts`) and everyone else (`other_counts`).
+4. **Every eligible tagger is kept.** This is not random.
+5. Then it shuffles the non-taggers with seed 440. It adds them one at a time until the total number of ratings is as close as possible to 5,000,000, without going past 5,500,000.
+
+There's a fallback branch at line 184. If the taggers alone had more than 5.5 million ratings, it would sample only from the taggers. The README says that didn't happen: "all 14,019 eligible taggers were included, plus a random sample of 9,424 non-tagging eligible users."
+
+The README's table puts numbers on the result, for example:
+
+| | full ML-32M | this subset |
+|---|---|---|
+| users | 200,948 | 23,443 |
+| tagging users | 15,848 | 14,019 |
+
+These counts bear on your prediction 2, about how many people in 100 ever tag. The prediction slot itself is locked. If this changes your thinking, it goes in the "Predictions revisited" slot later.
+
+What do you make of the taggers being kept in full: is that a favour, and what does it do to the data?
+
+**User:**
+<ide_selection>The user selected the lines 179 to 201 from /Users/laurice/Documents/Collective Intelligence/comp440-hw1/data/make_compact.py:
+    r_top = ratings[ratings.movieId.isin(keep_ids)]
+    t_top = tags[tags.movieId.isin(keep_ids)]
+
+    # 3. eligible users
+    per_user = r_top.groupby("userId", observed=True).size()
+    eligible = per_user[per_user >= args.min_user_ratings]
+
+    # 4. taggers first, then a random sample of the rest
+    tagger_ids = pd.Index(t_top.userId.unique())
+    is_tagger = eligible.index.isin(tagger_ids)
+    tagger_counts = eligible[is_tagger]
+    other_counts = eligible[~is_tagger]
+    tagger_total = int(tagger_counts.sum())
+    rng = np.random.default_rng(args.seed)
+
+    if tagger_total > cap:
+        chosen, kept_total = choose_users(tagger_counts, target, cap, rng)
+        included = pd.Index(np.sort(chosen))
+        n_taggers_included, n_others_included = len(chosen), 0
+        branch = ("taggers alone exceed 110% of the target, so a uniform "
+                  "random sample of taggers was taken and no non-taggers "
+                  "were added")
+    else:
+
+
+This may or may not be related to the current task.</ide_selection>
+
+I find that fascinating that the taggers were kept in full, that makes sense though because it allows us to play with that data more!
+
+**Claude:**
+That's the answer to the "One interesting thing" slot, so I wrote it in unchanged:
+- 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/WRITEUP.md
+```
+**One interesting thing from `data/README.md`:** I find that fascinating that the taggers were kept in full, that makes sense though because it allows us to play with that data more!
+```
+
+Next is the comparison slot. It asks for two things:
+- how the script's rule differs from yours;
+- what each rule keeps that the other drops.
+
+As a reminder, your rule was a random 15.6% of all ratings. The script keeps the top 4,000 movies, keeps users with at least 20 ratings on them, keeps every tagger, and fills the rest with a random sample of whole users.
+
+How does the script's rule differ from yours, and what does each one keep that the other drops?
+
+**User:**
+The script is different in that it's a lot more thoughtful in how it determines what stays and what goes, particularly the most popular 4,000 movies and all the taggers whereas mine is just random cut, nothing specific stays or goes
+
+**Claude:**
+- 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/WRITEUP.md
+I wrote your answer in unchanged, adding only the full stop:
+
+```
+**How the script's rule differs from mine, and what each keeps that the other drops:** The script is different in that it's a lot more thoughtful in how it determines what stays and what goes, particularly the most popular 4,000 movies and all the taggers whereas mine is just random cut, nothing specific stays or goes.
+```
+
+That covers how the two rules differ. The slot's second half is still open: what each rule keeps that the other drops. Your earlier slots touched on things like niche movies, coverage, and a user's history.
+
+Under each rule, what survives that the other rule would throw away?
+
+**User:**
+My rule keeps the niche movies that are outside the top 4,000 as well as the lighter movie raters that have less than 20 ratings whereas this one drops it. The compact script keeps almost all taggers and the majority of tag applications whearas mine is random so we might end up with just 15.6 percent of them
+
+**Claude:**
+- 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/WRITEUP.md
+I added your answer to the end of the slot. The only change is fixing "whearas" to "whereas". It now reads:
+
+```
+**How the script's rule differs from mine, and what each keeps that the other drops:** The script is different in that it's a lot more thoughtful in how it determines what stays and what goes, particularly the most popular 4,000 movies and all the taggers whereas mine is just random cut, nothing specific stays or goes. My rule keeps the niche movies that are outside the top 4,000 as well as the lighter movie raters that have less than 20 ratings whereas this one drops it. The compact script keeps almost all taggers and the majority of tag applications whereas mine is random so we might end up with just 15.6 percent of them.
+```
+
+There's one point about method I'll raise once. Your rule samples individual ratings, so a niche movie keeps only some of its ratings, and one with very few ratings can lose all of them. Your rejected-rule slot makes that same argument against the user-based rule. The same goes for light raters: they keep some ratings, but often only one or two.
+
+That doesn't make your answer wrong. "Keeps" might just need a qualifier. It's your call.
+
+Do you want to change anything in this slot, or leave it as it stands?
+
+**User:**
+just add "at least some of" to account for that
+
+**Claude:**
+- 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/WRITEUP.md
+- 🔧 `Bash` — Show the edited sentence and the Part 1 script stub
+The sentence now reads:
+
+```
+My rule keeps at least some of the niche movies that are outside the top 4,000 as well as the lighter movie raters that have less than 20 ratings whereas this one drops it.
+```
+
+Four of Part 1's six slots are filled. The two left are your checks.
+
+The docstring of [part1_data.py](part1_data.py) says to pick your two checks **before** anything runs. Section (d) of the script re-derives two numbers by a separate route and prints MATCH or DIFFER. It suggests four targets:
+
+- the share of all 32M ratings this set holds (the README says 15.6 percent);
+- the number of distinct users who applied a tag (14,019);
+- the rating count of the least-rated kept movie (83);
+- the 6 tag rows whose text is literally `NA`, which vanish unless the reader uses `keep_default_na=False`.
+
+You can choose one of these or something else from sections (a) to (c). For each check, I need a route that's different from how the main code gets the number. For example, reading the raw file a different way, or counting with a different method.
+
+Which two numbers do you want to check, and how would you get each one independently?
+
+**User:**
+<ide_opened_file>The user opened the file /Users/laurice/Documents/Collective Intelligence/comp440-hw1/part1_data.py in the IDE. This may or may not be related to the current task.</ide_opened_file>
+
+what's a check exactly?
+
+**Claude:**
+A check means getting the same number twice, by two methods that don't share code, and seeing whether the two answers agree.
+
+First, the main code computes a number, say in section (b). Then you compute it again some other way. If both routes give the same answer, you can trust it more. If they differ, one of them has a bug or a hidden assumption.
+
+Here's an example with a number that isn't on your list: the number of movies.
+- **Route 1:** `load_movies()` in pandas, then `len(...)`.
+- **Route 2:** count the lines of `data/movies.csv` in the shell with `wc -l`, then subtract 1 for the header.
+
+The two routes share nothing. If pandas silently dropped or mangled rows, the counts would disagree. The `NA` target is exactly that kind of case: pandas reads the text `NA` as "missing" unless you tell it not to.
+
+The assignment cares about this because I'll be producing numbers that look plausible. A check is how you catch me when one is wrong. Part 4 even asks about a moment like that.
+
+Your job is to choose two numbers to check and describe a different route for each one. I write the code and print both answers next to each other.
+
+Which two numbers do you want to check, and how would you get each one independently?
+
+**User:**
+For my check of the 6 literal NA tag rows, I read data/tags.csv.gz using Python's gzip and csv modules and counted rows where the tag column equaled "NA" instead of using pandas read_csv
+
+**Claude:**
+That's a good route: it doesn't touch pandas at all. I wrote it into the first check slot unchanged:
+- 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/WRITEUP.md
+```
+**First check. ...:** For my check of the 6 literal NA tag rows, I read data/tags.csv.gz using Python's gzip and csv modules and counted rows where the tag column equaled "NA" instead of using pandas read_csv.
+```
+
+The "whether it matched" part stays open until the script runs. I'll add it then, in your words.
+
+What's your second check: which number, and what route?
+
+**User:**
+To check the 14,019 distinct tagging users, I just opened data/tags.csv.gz with Python's gzip, dumped every userId into a set instead of using pandas
+
+**Claude:**
+- 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/WRITEUP.md
+I wrote your second check in unchanged, adding only the full stop:
+
+```
+**Second check. ...:** To check the 14,019 distinct tagging users, I just opened data/tags.csv.gz with Python's gzip, dumped every userId into a set instead of using pandas.
+```
+
+Next I'll write `part1_data.py` and run it. It prints:
+- **(a)** file sizes;
+- **(b)** how ratings and tags are spread across people and movies, including what share of raters ever tagged;
+- **(c)** the top 20 tags counted two ways;
+- **(d)** your two checks.
+
+Before the first run, I need a one-sentence expectation. Pick whichever part you have a hunch about. For example: how uneven you think the ratings and tags per person will be, or whether the two top-20 tag lists will look alike.
+
+What do you expect the output to show?
+
+**User:**
+is this for both methods my method and the given one?
+
+**Claude:**
+No. The script runs only on the data in this repo, which is the subset `make_compact.py` built. Your rule is never actually run. It can't be, because the full 32-million-rating file isn't here: the README says rerunning a cut needs that download.
+
+So your rule stays a written comparison, which you've already done. The output describes the data you'll use for the rest of the assignment.
+
+Since you now know that this set keeps every tagger and only the top 4,000 movies, your expectation can draw on that if you like.
+
+What do you expect the output to show about this data?
+
+**User:**
+ahhh okay! I expect the top 20 tags to be typical movie genres like romance, comedy, drama, action etc
+
+**Claude:**
+Noted. That's your expectation for section (c). Now I'll write the script.
+- 🔧 `Bash` — Show the data loader
+- 🔧 `Write` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/part1_data.py
+- 🔧 `Bash` — Run the Part 1 script
+Here's the full output of `uv run python part1_data.py`:
+
+```
+== (a) how much ==
+  ratings.csv.gz   5,000,030 rows
+  tags.csv.gz      1,244,210 rows
+  movies.csv           4,000 rows
+  links.csv            4,000 rows
+  distinct users (in ratings):  23,443
+  distinct movies (in ratings): 4,000
+  share of all 32,000,204 MovieLens 32M ratings: 15.62%
+== (b) spread ==
+  ratings per user:          median 103, min 20, max 3,241
+  ratings per movie:         median 685, min 83, max 14,777
+  tag applications per user (taggers only):  median 5, min 1, max 287,198
+  tag applications per movie (tagged only):  median 158, min 2, max 6,688
+  users who rated anything: 23,443; of them ever applied a tag: 14,019 (59.8%)
+== (c) top tags, two ways ==
+  [two top-20 lists; first rows: sci-fi 10,075 / 2,566, atmospheric 8,592 / 2,051, ...]
+== (d) two checks ==
+  tag rows whose text is literally NA: Claude (pandas) 6 | check (gzip + csv) 6  MATCH
+  distinct users who applied a tag  : Claude (pandas) 14,019 | check (gzip + csv) 14,019  MATCH
+```
+
+The two top-20 lists are printed in full above in the tool output. These are the raw tag strings, so `Cult classic` and `cult classic` would count as two rows.
+
+There are three things to flag.
+
+1. **Prediction 2.** You predicted 21 in 100. This set gives 59.8%. The file that accounts for the difference is `data/make_compact.py`. Your response goes in the "Predictions revisited" slot later.
+2. **Prediction 3.** One user has 287,198 tag applications, in the "tag applications per user" line of (b). That's worth a second look against what you wrote.
+3. **One way (c) could mislead.** It counts applications, so a heavy tagger can push a tag up the first list. That's why the second list, ranked by distinct users, is printed next to it.
+
+Both of your checks printed MATCH. For the two check slots, tell me in your own words whether each one matched.
+
+**User:**
+both checks matched, 6 and 14,019, before continuing, i predicted 21 in 100? when?
+
+**Claude:**
+- 🔧 `Bash` — Add the match result to both check slots and show them
+You said it in Part 0, on Nov 13. It was your second prediction, committed as `Part 0 predictions` (7f5262a). Line 19 of `WRITEUP.md` reads:
+
+```
+**(2) Out of every 100 people who rated movies here, how many ever added a tag?** I predict a low number of people actually added a tag, perhaps 21 in every 100 people ever added a tag.
+```
+
+That prediction stays as written. Your response to the 59.8% goes in the "Predictions revisited" slot after Part 2.
+
+I added your sentence to both check slots, unchanged. Each now ends with:
+
+```
+Both checks matched, 6 and 14,019.
+```
+
+That fills all six Part 1 slots. Next is the checkpoint: it runs `run_all.py`, reviews the slots, saves the transcript, then commits `Part 1 done` and pushes.
+
+Shall I run the checkpoint and commit Part 1?
+
+**User:**
+noted, yes please go ahead
+
+**Claude:**
+- 🔧 `Skill` — checkpoint
+- 🔧 `Bash` — Run the full check
+- 🔧 `Read` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/WRITEUP.md
+- 🔧 `Bash` — Write the transcript, commit Part 1, and push
 
 <!-- end-session: 4a573503-f8ff-45ce-b572-a0141178a24a -->
