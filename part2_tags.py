@@ -189,6 +189,87 @@ def tagger_ratings(ratings, tags, movie_id=MY_MOVIE, top=10, extra=("based on a 
               f" | {len(rest):>15,} {rest.mean():>5.2f} {rest.median():>6.1f}")
 
 
+def clean_tags(raw):
+    """The student's cleaning rule, applied to a Series of raw tag strings. Returns the
+    cleaned key for each string:
+
+      1. lowercase, then delete every space and hyphen;
+      2. map a plural to its singular when both forms exist among the step-1 keys, checking
+         "-ies" (to "-y"), then "-es", then "-s", once per tag. A merge never feeds another.
+    """
+    step1 = raw.str.lower().str.replace(r"[\s\-]+", "", regex=True)
+    keys = set(step1.unique())
+
+    def singular(w):
+        if w.endswith("ies") and w[:-3] + "y" in keys:
+            return w[:-3] + "y"
+        if w.endswith("es") and w[:-2] in keys:
+            return w[:-2]
+        if w.endswith("s") and w[:-1] in keys:
+            return w[:-1]
+        return w
+
+    mapping = {w: singular(w) for w in keys}
+    return step1.map(mapping)
+
+
+def display_names(tags):
+    """For each cleaned key, the raw spelling applied most often: a label only."""
+    return (tags.groupby(["key", "tag"]).size().reset_index(name="n")
+            .sort_values(["key", "n"], ascending=[True, False])
+            .drop_duplicates("key").set_index("key")["tag"])
+
+
+def score(tags_df, ratings_df, movies_df):
+    """The student's score(movie, tag), over the whole set:
+
+        distinct users who applied the cleaned tag to the movie
+        / ln(1 + number of distinct movies carrying the cleaned tag)
+
+    Single-user tags are kept; there is no minimum. Returns movieId, tag, score, where tag is
+    the cleaned key, plus two helper columns (users, movies_with_tag)."""
+    import numpy as np
+    t = tags_df.assign(key=clean_tags(tags_df["tag"]))
+    users = t.groupby(["movieId", "key"]).userId.nunique().rename("users")
+    spread = t.groupby("key").movieId.nunique().rename("movies_with_tag")
+    out = users.reset_index().join(spread, on="key")
+    out["score"] = out["users"] / np.log1p(out["movies_with_tag"])
+    return out.rename(columns={"key": "tag"})[["movieId", "tag", "score", "users",
+                                               "movies_with_tag"]]
+
+
+def my_definition(ratings, tags, movies, movie_id=MY_MOVIE, top=15):
+    """Section (3): the top rows of score() for the chosen movie, and its size."""
+    sc = score(tags, ratings, movies)
+    names = display_names(tags.assign(key=clean_tags(tags["tag"])))
+    mine = sc[sc.movieId == movie_id].sort_values("score", ascending=False).head(top)
+    print(f"  top {top} for movieId {movie_id} (tag shown as its most-used raw spelling):")
+    print(f"  {'tag':28s} {'score':>7} {'users':>6} {'movies with tag':>16}")
+    for _, r in mine.iterrows():
+        print(f"  {names[r.tag][:28]:28s} {r.score:>7.3f} {r.users:>6} {r.movies_with_tag:>16,}")
+    print(f"  over the whole set: {len(sc):,} rows, {sc.movieId.nunique():,} distinct movies")
+    return sc
+
+
+def cleaning(tags):
+    """Section (4): what the cleaning rule did, and its five largest mergers."""
+    key = clean_tags(tags["tag"])
+    t = tags.assign(key=key)
+    print(f"  raw tag strings in: {tags.tag.nunique():,}; cleaned tags out: {key.nunique():,}")
+    per_key = t.groupby("key").agg(applications=("tag", "size"), spellings=("tag", "nunique"))
+    merged = per_key[per_key.spellings > 1]
+    # applications absorbed: those not already spelled as the group's most-used raw form
+    top_form = t.groupby(["key", "tag"]).size().groupby("key").max()
+    merged = merged.assign(absorbed=merged.applications - top_form.reindex(merged.index))
+    print(f"  cleaned tags made of 2+ raw spellings: {len(merged):,}")
+    print("  the five mergers that absorbed the most applications:")
+    for k, r in merged.sort_values("absorbed", ascending=False).head(5).iterrows():
+        forms = t[t.key == k].tag.value_counts()
+        shown = ", ".join(f"{f!r} {n:,}" for f, n in forms.head(6).items())
+        more = f", +{len(forms) - 6} more" if len(forms) > 6 else ""
+        print(f"    {k!r}: {r.applications:,} applications, {r.absorbed:,} absorbed; {shown}{more}")
+
+
 def part2_tags(ratings, tags, movies, links):
     print("== (1) the obvious answer ==")
     obvious_answer(ratings, tags, movies)
@@ -199,8 +280,10 @@ def part2_tags(ratings, tags, movies, links):
     tagger_ratings(ratings, tags)
 
     print("== (3) my definition ==")
+    my_definition(ratings, tags, movies)
 
     print("== (4) cleaning ==")
+    cleaning(tags)
 
     print("== (5) scores.csv ==")
 

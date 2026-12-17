@@ -64,15 +64,15 @@ details below come from. Say which script made them.
 
 ### My definition
 
-**My `score(movie, tag)`** (one or two sentences, precise enough that a classmate could code it)**:** XXXX
+**My `score(movie, tag)`** (one or two sentences, precise enough that a classmate could code it)**:** For a given movie and tag, first clean tags by lowercasing, deleting spaces and hyphens, and mapping plural forms to their singular (-ies from -y, then -es, then -s, without chaining) when both forms exist. Then score(movie, tag) is the number of distinct users who applied that cleaned tag to movie divided by log(1 + number of distinct movies carrying that tag), keeping single-user tags in with no minimum-user cutoff.
 
-**One definition I considered and rejected, and why:** XXXX
+**One definition I considered and rejected, and why:** I rejected dividing by the raw number of movies that have a tag instead of using a log scale because dividing straight by the movie count punishes common tags too hard once they show up on lots of movies, which pushes widely agreed-upon tags down and lets tiny, niche tags on just one movie look more important. Using a log scale still gives more credit to tags that are rarer across the dataset, while softening the penalty so common tags aren't wiped out.
 
-**Which tags I merged as the same tag, which I kept apart, and why:** XXXX
+**Which tags I merged as the same tag, which I kept apart, and why:** I merged tags that matched after lowercasing, dropping spaces and hyphens, and pairing up existing singular/plural forms (-ies from -y, -es, and -s with no chaining), like sci-fi with scifi and sci fi, and jesus christ with Jesus Christ. I kept different terms apart—like jesus vs. Jesus Christ, Christianity vs. christian, and based on biblical story vs. based on a myth because they mean different things or capture different angles, and I skipped fuzzy typo merges so unrelated words like boring and boxing wouldn't get lumped together.
 
 **Why my definition, in about 150 words. Name one thing it gains and one thing it loses:**
 
-XXXX
+I went with this because it is simple, counts distinct users instead of letting one heavy tagger dominate, and still rewards tags that are specific to a movie without crushing tags that show up on lots of other movies. For The Passion of the Christ, it gains a clean top spot for tags a lot of people agreed on, like jesus (49 users) and Jesus Christ (21 users), while keeping broad tags like Christianity (27 users, 91 movies) and religion (27 users, 191 movies) kinda competitive. What it loses is keeping small, one-movie tags out of the top 15. (numbers from `part2_tags.py`, section (3))
 
 ### The judge
 
