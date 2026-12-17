@@ -270,6 +270,76 @@ def cleaning(tags):
         print(f"    {k!r}: {r.applications:,} applications, {r.absorbed:,} absorbed; {shown}{more}")
 
 
+def key_for(texts, tags):
+    """The student's cleaned key for arbitrary tag text (e.g. a vocabulary tag), using the
+    same plural mapping as clean_tags(), which depends on every key in the data."""
+    import pandas as pd
+    raw = pd.Series(list(tags["tag"].unique()) + list(texts))
+    cleaned = clean_tags(raw)
+    return dict(zip(raw.iloc[-len(texts):], cleaned.iloc[-len(texts):]))
+
+
+def ten_movies():
+    """movieIds from the "My ten movies" slot, read the way results_viewer.py reads them."""
+    from results_viewer import my_movies
+    return my_movies("WRITEUP.md")
+
+
+def write_scores(ratings, tags, movies, path="scores.csv"):
+    """Section (5): score every (movie, tag) pair the judge is asked about. The tag column
+    holds the judge's spelling (stripped, lowercased); the score is the student's score()
+    for that tag's cleaned key on that movie."""
+    import pandas as pd
+    judge_movies = pd.read_csv("judge/movies.csv", keep_default_na=False)
+    wanted = [(int(r.id), t) for r in judge_movies.itertuples() for t in r.tags.split("|")]
+    vocab = [v.strip() for v in open("judge/vocabulary.txt", encoding="utf-8") if v.strip()]
+    vset = set(vocab)
+    lowered = tags.assign(low=tags["tag"].str.strip().str.lower())
+    for mid in ten_movies():
+        on = set(lowered.loc[lowered.movieId == mid, "low"]) & vset
+        wanted += [(mid, t) for t in sorted(on)]
+    asked = pd.DataFrame(wanted, columns=["movieId", "tag"]).drop_duplicates()
+    keys = key_for(sorted(asked.tag.unique()), tags)
+    sc = score(tags, ratings, movies).set_index(["movieId", "tag"])["score"]
+    asked["score"] = [sc.get((m, keys[t]), 0.0) for m, t in zip(asked.movieId, asked.tag)]
+    asked.to_csv(path, index=False)
+    shared = asked.assign(key=asked.tag.map(keys)).duplicated(["movieId", "key"], keep=False)
+    print(f"  pairs asked for: {len(asked):,} ({asked.movieId.nunique()} movies); "
+          f"written to {path}: {len(asked):,}")
+    print(f"  pairs with no score (tag key absent on that movie, written as 0): "
+          f"{(asked.score == 0).sum():,}")
+    print(f"  pairs whose judge tag shares a cleaned key with another judge tag on the "
+          f"same movie (so they get the same score): {shared.sum():,}")
+
+
+def four_rankings(tags, movies):
+    """Section (6): for each of the ten movies, four rankings printed one after another:
+    the counts, the student's own order, the judge's order, and score()'s order."""
+    import pandas as pd
+    from agreement import my_order_lines
+    titles = movies.set_index("movieId")["title"]
+    mine = my_order_lines()
+    judged = pd.read_csv("judge/ratings_movies.csv", keep_default_na=False)
+    scored = pd.read_csv("scores.csv", keep_default_na=False)
+    for mid in ten_movies():
+        print(f"\n  ##### {titles.get(mid, mid)} (movieId {mid})")
+        counts = tags[tags.movieId == mid].tag.value_counts().head(10)
+        print("  -- the counts: ten most-used raw tags, times applied --")
+        for i, (t, n) in enumerate(counts.items(), 1):
+            print(f"    {i:>2}. {t} ({n})")
+        print("  -- your own order (WRITEUP.md) --")
+        for i, t in enumerate(mine.get(mid, []), 1):
+            print(f"    {i:>2}. {t}")
+        print("  -- the judge's order (judge/ratings_movies.csv), rating 1-5, ties A to Z --")
+        j = judged[judged.id == mid].sort_values(["rating", "tag"], ascending=[False, True])
+        for i, r in enumerate(j.itertuples(), 1):
+            print(f"    {i:>2}. {r.tag} ({r.rating})")
+        print("  -- your score()'s order (scores.csv), over the tags the judge rated --")
+        sc = scored[scored.movieId == mid].sort_values(["score", "tag"], ascending=[False, True])
+        for i, r in enumerate(sc.itertuples(), 1):
+            print(f"    {i:>2}. {r.tag} ({r.score:.3f})")
+
+
 def part2_tags(ratings, tags, movies, links):
     print("== (1) the obvious answer ==")
     obvious_answer(ratings, tags, movies)
@@ -286,8 +356,10 @@ def part2_tags(ratings, tags, movies, links):
     cleaning(tags)
 
     print("== (5) scores.csv ==")
+    write_scores(ratings, tags, movies)
 
     print("== (6) the four rankings ==")
+    four_rankings(tags, movies)
 
 
 if __name__ == "__main__":

@@ -108,7 +108,7 @@ An order line looks like `296: nonlinear, hit men, dark comedy, ...`, the tags b
 
 **One criterion I considered for the judge and rejected, and why** (the one I used is in `judge/criterion.md`)**:** XXXX
 
-**Agreement. The number `agreement.py` gives for your `score()`, for popularity and for your own order, and which of the three came closest to the judge:** XXXX
+**Agreement. The number `agreement.py` gives for your `score()`, for popularity and for your own order, and which of the three came closest to the judge:** 3.38 for own order, 2.99 for score and 2.95 for popularity. My own order was surprisingly the closest. (numbers from `agreement.py`)
 
 **How the judge skill is built: the files it is made of and what each one does (about 150 words):**
 
