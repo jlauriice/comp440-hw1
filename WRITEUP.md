@@ -82,11 +82,29 @@ An order line looks like `296: nonlinear, hit men, dark comedy, ...`, the tags b
 
 **My ten movies:**
 
-XXXX
+7318, Passion of the Christ, The (2004)
+88125, Harry Potter and the Deathly Hallows: Part 2 (2011)
+207313, Knives Out (2019)
+60072, Wanted (2008)
+8533, Notebook, The (2004)
+1721, Titanic (1997)
+146656, Creed (2015)
+122906, Black Panther (2017)
+49530, Blood Diamond (2006)
+6383, 2 Fast 2 Furious (Fast and the Furious 2, The) (2003)
 
 **My own order of the ten most-used tags, written before looking at any data: my movie from step 1, then my nine others from step 4:**
 
 7318: Jesus Christ, Jesus, Christianity, Biblical, brutal, violent, religion, Mel Gibson, torture, Overrated
+88125: Harry Potter, magic, epic, Daniel Radcliffe, Emma Watson, Alan Rickman, fantasy, based on a book, atmospheric, great cinematography
+207313: detective, plot twist, mystery, dark comedy, murder mystery, deception, unpredictable ending, clever script, whodunnit, black comedy
+60072: Angelina Jolie, assassin, action, brutal violence, Morgan Freeman, assassin-in-training, James McAvoy, plot twist, stylish, gun fu
+8533: romance, romantic, sentimental, Ryan Gosling, Rachel McAdams, sad, great ending, riddled with cliché, predictable, beautiful scenery
+1721: love story, romance, Leonardo DiCaprio, true story, drama, Kate Winslet, bittersweet, disaster, historical, atmospheric
+146656: Michael B. Jordan, boxing, Rocky, Sylvester Stallone, Tessa Thompson, fighting, sports, finding your identity, Philadelphia, Hip Hop
+122906: Africa, great villain, strong female characters, diverse cast, Marvel, MCU, great costumes, social commentary, superhero, predictable
+49530: Civil War, Africa, journalism, Jennifer Connelly, Leonardo DiCaprio, smuggling, action, war, corruption, slavery
+6383: Paul Walker, Cars, cars, Eva Mendes, street race, not as good as the first, crappy sequel, tuning, miami, dumb
 
 **One criterion I considered for the judge and rejected, and why** (the one I used is in `judge/criterion.md`)**:** XXXX
 
