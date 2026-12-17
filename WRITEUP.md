@@ -36,17 +36,17 @@ Code: `part1_data.py`.
 
 **How the script's rule differs from mine, and what each keeps that the other drops:** The script is different in that it's a lot more thoughtful in how it determines what stays and what goes, particularly the most popular 4,000 movies and all the taggers whereas mine is just random cut, nothing specific stays or goes. My rule keeps at least some of the niche movies that are outside the top 4,000 as well as the lighter movie raters that have less than 20 ratings whereas this one drops it. The compact script keeps almost all taggers and the majority of tag applications whereas mine is random so we might end up with just 15.6 percent of them.
 
-**First check. Which of Claude's numbers, the different route you took, and whether it matched** (one good target: 6 tags are the literal text `NA`, which pandas drops unless told not to)**:** For my check of the 6 literal NA tag rows, I read data/tags.csv.gz using Python's gzip and csv modules and counted rows where the tag column equaled "NA" instead of using pandas read_csv. Both checks matched, 6 and 14,019.
+**First check. Which of Claude's numbers, the different route you took, and whether it matched** (one good target: 6 tags are the literal text `NA`, which pandas drops unless told not to)**:** For my check of the 6 literal NA tag rows, I read data/tags.csv.gz using Python's gzip and csv modules and counted rows where the tag column equaled "NA" instead of using pandas read_csv. Both checks matched, 6 and 14,019 (`part1_data.py`, section (d)).
 
-**Second check. Which of Claude's numbers, the different route you took, and whether it matched:** To check the 14,019 distinct tagging users, I just opened data/tags.csv.gz with Python's gzip, dumped every userId into a set instead of using pandas. Both checks matched, 6 and 14,019.
+**Second check. Which of Claude's numbers, the different route you took, and whether it matched:** To check the 14,019 distinct tagging users, I just opened data/tags.csv.gz with Python's gzip, dumped every userId into a set instead of using pandas. Both checks matched, 6 and 14,019 (`part1_data.py`, section (d)).
 
 ## Part 2. What tags best describe a movie?
 
 Code: `part2_tags.py`.
 
-**My movie, and why I picked it:** XXXX
+**My movie, and why I picked it:** The Passion of the Christ (2004), movieId 7318. I picked it because it's the only movie that's almost made me cry. It depicts beautifully what Jesus did for all of us and I think everyone, believer or not, should watch it at least once.
 
-**Its most misleading tag in the count-ordered list, and why it misleads:** XXXX
+**Its most misleading tag in the count-ordered list, and why it misleads:** "based on a myth" is misleading only because historians agree that the four Gospels (which depict the life of Jesus and from which this movie is based on) are ancient faith-based biographies rooted in real historical events about Jesus's life and crucifixion.
 
 **What I learned about how MovieLens collects ratings and tags, from rating and tagging my movie myself (about 100 words):** XXXX
 
@@ -55,12 +55,12 @@ Code: `part2_tags.py`.
 One sentence on the figure written before you saw it and one after. The two tables are where the
 details below come from. Say which script made them.
 
-**The figure, when the tags and the ratings arrived. What I expected:** XXXX
-**The figure, what it shows:** XXXX
+**The figure, when the tags and the ratings arrived. What I expected:** I expect the bulk of the tags to come in the short years following the release with the numbers tapering off as time goes.
+**The figure, what it shows:** It shows exactly what I said it would be, the ratings start off really high and taper off as years go, but around 2015 there was a sudden uptick of ratings up to more than the 134 in the opening year, then it tapered off again save for 2020. The figures show that around the ten year mark there was a renaissance of ratings for the movie and this also happened around covid albeit less emphatically. Tag applications arrive in uneven bursts—peaking at 58 in 2020 alongside big years like 2013 (57), 2016 (54), and 2023 (48), with zero tags in years like 2004–2005, 2012, 2014, and 2022.
 
-**Two interesting details I learned up close that the counts did not show:** XXXX
+**Two interesting details I learned up close that the counts did not show:** I noticed that the top 10 taggers account for over 40% of the tags on this movie, and each heavy tagger uses lots of different tags here instead of just repeating the same one. Secondly, Raw tag counts don't tell you how taggers felt about the movie, so it stood out that people who applied tags like overrated or based on a myth rated it lower than everyone else (even with small group sizes that can move an average easily). (tables from `part2_tags.py`, section (2))
 
-**Anything up close that contradicted something I had already written down. Which one, what the data showed, and what you now think. Or "nothing yet":** XXXX
+**Anything up close that contradicted something I had already written down. Which one, what the data showed, and what you now think. Or "nothing yet":** Earlier I expected the bulk of the tags to show up right after the movie came out, but the yearly table from part2_tags.py showed 0 tag applications in 2004 and 2005 and big bursts later in years like 2009, 2013, 2015–2016, 2018, 2020, and 2023. Now I think tag activity is much more bursty and delayed than early movie ratings, which also fits my Part 0 idea that a small number of taggers or quiet vs. busy periods can shape what ends up on a movie.
 
 ### My definition
 
@@ -86,7 +86,7 @@ XXXX
 
 **My own order of the ten most-used tags, written before looking at any data: my movie from step 1, then my nine others from step 4:**
 
-XXXX
+7318: Jesus Christ, Jesus, Christianity, Biblical, brutal, violent, religion, Mel Gibson, torture, Overrated
 
 **One criterion I considered for the judge and rejected, and why** (the one I used is in `judge/criterion.md`)**:** XXXX
 

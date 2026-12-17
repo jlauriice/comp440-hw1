@@ -85,13 +85,118 @@ and what it must write:
 
 from load_data import load_all
 
+MY_MOVIE = 7318   # The Passion of the Christ (2004), the student's Part 2 movie
+
+
+def obvious_answer(ratings, tags, movies, movie_id=MY_MOVIE):
+    """Section (1): every raw tag string on one movie, most-applied first."""
+    title = movies.set_index("movieId").loc[movie_id, "title"]
+    on_movie = tags[tags.movieId == movie_id]
+    print(f"  {title} (movieId {movie_id})")
+    print(f"  ratings: {(ratings.movieId == movie_id).sum():,}; "
+          f"tag applications: {len(on_movie):,}; distinct raw tag strings: "
+          f"{on_movie.tag.nunique():,}")
+    print("  Raw tag strings, exactly as typed: 'Jesus' and 'jesus' are two rows here.")
+    counts = on_movie.tag.value_counts()
+    for tag, n in counts.items():
+        print(f"  {n:>5}  {tag}")
+
+
+def when_figure(ratings, tags, movies, movie_id=MY_MOVIE, path="figures/part2_when.png"):
+    """Section (2), the figure: ratings and tag applications per month, on two panels that
+    share the time axis. Two panels, not two y-axes, because the two counts differ in scale."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import pandas as pd
+
+    title = movies.set_index("movieId").loc[movie_id, "title"]
+    when = {}
+    for name, df in (("ratings", ratings), ("tag applications", tags)):
+        ts = pd.to_datetime(df.loc[df.movieId == movie_id, "timestamp"], unit="s")
+        when[name] = ts
+    lo = min(ts.min() for ts in when.values()).to_period("M")
+    hi = max(ts.max() for ts in when.values()).to_period("M")
+    months = pd.period_range(lo, hi, freq="M")
+    monthly = {k: ts.dt.to_period("M").value_counts().reindex(months, fill_value=0)
+               for k, ts in when.items()}
+
+    # the printed numbers behind the figure, by calendar year
+    print(f"  {title}: ratings and tag applications per year (numbers behind the figure)")
+    print(f"  {'year':>6} {'ratings':>8} {'tag applications':>17}")
+    yearly = {k: ts.dt.year.value_counts() for k, ts in when.items()}
+    for y in range(lo.year, hi.year + 1):
+        print(f"  {y:>6} {yearly['ratings'].get(y, 0):>8,} "
+              f"{yearly['tag applications'].get(y, 0):>17,}")
+
+    fig, axes = plt.subplots(2, 1, figsize=(9, 5.5), sharex=True)
+    x = months.to_timestamp()
+    for ax, (name, color) in zip(axes, (("ratings", "#f47230"),
+                                        ("tag applications", "#257de0"))):
+        ax.bar(x, monthly[name].to_numpy(), width=25, color=color)
+        ax.set_ylabel(f"{name}\nper month", color="#191919")
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.grid(axis="y", color="#e5e5e5", linewidth=0.8)
+        ax.set_axisbelow(True)
+    axes[1].set_xlabel("month (timestamp of each rating or tag application)")
+    fig.suptitle(f"{title}: ratings and tag applications per month", x=0.01, ha="left",
+                 fontsize=12)
+    fig.text(0.01, 0.005, "Question: when did this movie's tags arrive, and how does that "
+             "compare with when its ratings arrived?  Source: data/ (compact MovieLens 32M).",
+             fontsize=8, color="#666666")
+    fig.tight_layout(rect=(0, 0.03, 1, 0.97))
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+    print(f"  wrote {path}")
+
+
+def who_tagged(tags, movie_id=MY_MOVIE, top=10):
+    """Section (2), table 1: the movie's heaviest taggers and their share of its applications."""
+    on_movie = tags[tags.movieId == movie_id]
+    per_user = on_movie.groupby("userId").size().sort_values(ascending=False)
+    print("  -- who added each tag --")
+    print(f"  {len(on_movie):,} tag applications on this movie, by {len(per_user):,} users; "
+          f"the {top} heaviest:")
+    print(f"  {'userId':>8} {'applications':>12} {'share':>7} {'cumulative':>10}  "
+          f"distinct tags  first four of their tags here, A to Z")
+    cum = 0
+    for uid, n in per_user.head(top).items():
+        cum += n
+        mine = on_movie[on_movie.userId == uid].tag
+        sample = ", ".join(sorted(mine.unique(), key=str.lower)[:4])
+        print(f"  {uid:>8} {n:>12,} {n / len(on_movie):>7.1%} {cum / len(on_movie):>10.1%}  "
+              f"{mine.nunique():>13}  {sample}")
+
+
+def tagger_ratings(ratings, tags, movie_id=MY_MOVIE, top=10, extra=("based on a myth",)):
+    """Section (2), table 2: for each of the movie's ten most-used raw tags, the ratings this
+    movie got from the people who applied that tag, beside the ratings from everyone else.
+    A tagger who never rated the movie has no rating and is counted under 'taggers'."""
+    on_movie = tags[tags.movieId == movie_id]
+    rated = ratings[ratings.movieId == movie_id].set_index("userId").rating
+    print("  -- how the taggers rated it --")
+    print(f"  everyone who rated the movie: n={len(rated):,}, mean {rated.mean():.2f}")
+    print(f"  {'tag':22s} {'taggers':>7} {'who rated':>9} {'mean':>5} {'median':>6}"
+          f" | {'everyone else n':>15} {'mean':>5} {'median':>6}")
+    rows = list(on_movie.tag.value_counts().head(top).index)
+    rows += [t for t in extra if t not in rows]   # tags the student asked to see as well
+    for tag in rows:
+        who = set(on_movie.loc[on_movie.tag == tag, "userId"])
+        mine = rated[rated.index.isin(who)]
+        rest = rated[~rated.index.isin(who)]
+        m = f"{mine.mean():>5.2f} {mine.median():>6.1f}" if len(mine) else f"{'-':>5} {'-':>6}"
+        print(f"  {tag[:22]:22s} {len(who):>7} {len(mine):>9} {m}"
+              f" | {len(rest):>15,} {rest.mean():>5.2f} {rest.median():>6.1f}")
+
 
 def part2_tags(ratings, tags, movies, links):
-    print("part 2 unimplemented")  # delete this line when you start
-
     print("== (1) the obvious answer ==")
+    obvious_answer(ratings, tags, movies)
 
     print("== (2) up close ==")
+    when_figure(ratings, tags, movies)
+    who_tagged(tags)
+    tagger_ratings(ratings, tags)
 
     print("== (3) my definition ==")
 
