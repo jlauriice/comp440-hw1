@@ -139,13 +139,13 @@ Then the three disagreements. A disagreement is a movie and a tag where your `sc
 judge are furthest apart. For each: the movie and the tag, where your `score()` put it and where
 the judge put it, and what you think accounts for the gap.
 
-**Disagreement 1:** XXXX
+**Disagreement 1:** Black Panther, racism, score ranked it 5th whilst judge gave it 35th, judge said it gets a 1 on a scale of 1 to 5 on how well the tag fits, score said 4.825. The gap is because score boosted a rare, heavily weighted tag that stood out mathematically. I think the gap is because dividing distinct users by the log of movie count let a tag with strong user backing and a modest log denominator climb high, whereas my criterion penalizes evaluative or vague-reaction phrasing in favor of core plot, theme, setting, or defining cast presence. (numbers from `results_viewer.py`, `movie_results.html` set-wide disagreements table; score() inputs for this pair: 25 distinct users on Black Panther, 177 of 3,999 tagged movies carry the tag, from `part2_tags.py` score())
 
-**Disagreement 2:** XXXX
+**Disagreement 2:** Knives Out, good dialogue: score() ranked it 5th whilst the judge gave it 33rd, rating it a 1 on a 1-to-5 scale for fit, while score() gave it 11.821; the gap is because score() boosted a tag that stood out mathematically under my formula, whereas the judge shut it down against my criterion. (numbers from `results_viewer.py`, `movie_results.html` set-wide disagreements table; score() inputs for this pair: 48 distinct users on Knives Out, 57 of 3,999 tagged movies carry the tag, from `part2_tags.py` score())
 
-**Disagreement 3:** XXXX
+**Disagreement 3:** Passion of the Christ, The (2004), violence: score() ranked it 24th whilst the judge gave it 4th, rating it a 5 on a 1-to-5 scale for fit, while score() gave it 0.149; the gap is because score() suppressed a core, heavily rated tag under a low score while the judge kept it near the top. (numbers from `results_viewer.py`, `movie_results.html` set-wide disagreements table; score() inputs for this pair: 1 distinct user on The Passion of the Christ, 822 of 3,999 tagged movies carry the tag, from `part2_tags.py` score())
 
-**One other high-level pattern in the results, and what you think is behind it:** XXXX
+**One other high-level pattern in the results, and what you think is behind it:** From what i see, across the board raw counts actually beat score() a little against the judge on average (0.33 correlation vs. 0.28, and a slightly smaller gap), which is weird since score() is supposed to be the upgrade. I think it's mostly because dividing by the log of movie count lets niche or reaction-style tags (like nudity (topless) or good dialogue) shoot up, while the judge gives out so many ties (323 out of 356 tags) that simple counts end up looking closer than they really are. (numbers from `results_viewer.py`, `movie_results.html` comparison section)
 
 ## Predictions revisited
 
