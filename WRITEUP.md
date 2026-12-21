@@ -124,16 +124,16 @@ A skill tells Claude when to step in and sets the ground rules e.g when to run, 
 
 ### The viewer and the disagreements
 
-**One thing `movie_results.html` showed me that was useful, and one thing about it that got in my way:** XXXX
+**One thing `movie_results.html` showed me that was useful, and one thing about it that got in my way:** What got in the way was all the individual tags being listed like this, it made this doc unnecessarily long and tedious to scroll through. What was useful was understanding exactly how each of the rankings came out. It was fascinating to see just how different each came out. More analysis of the deviation etc would have been helpful.
 
 Then three improvements. For each: what the page would not let you see, what you had Claude
 change, and what the changed page shows that the first draft did not.
 
-**Improvement 1:** XXXX
+**Improvement 1:** What got in the way was all the individual tags being listed like this, it made this doc unnecessarily long and tedious to scroll through. It should make the table with the tags expandable and collapsible. Now it shows a nice little arrow where you can click and it expands all the tags, pretty neat.
 
-**Improvement 2:** XXXX
+**Improvement 2:** Let's have the 4 lists side by side in one table instead of having all that whitespace to the right. Now it shows a table with each movie tags's lists depending on the method, making it easier to glance through.
 
-**Improvement 3:** XXXX
+**Improvement 3:** More analysis of the deviation etc would have been helpful. Update the results viewer so it keeps the four rankings side by side in one table and adds a comparison section on top that starts with a short overall summary across the viewed movies (noting coverage, ties, any missing manual rankings, and the top five tags overall), compares counts, my own order, and my score() against the judge—plus a quick note on score() versus my own order—using top-five overlap, rank correlation, mean rank gap, and rank gaps, and includes both a set-wide biggest-disagreements table (with a gap column) and a quick per-movie disagreement view next to the table so I can easily spot where my formula is actually helping or missing. It shows whether score actually beats counts against the judge, importantly, how ties and missing manual orders skew the averages, also which tags dominate the top five overall and which exact movies and tags have the biggest rank blowouts instead of leaving us to eyeball raw lists.
 
 Then the three disagreements. A disagreement is a movie and a tag where your `score()` and the
 judge are furthest apart. For each: the movie and the tag, where your `score()` put it and where

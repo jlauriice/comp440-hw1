@@ -35,6 +35,7 @@ import re
 from pathlib import Path
 
 import pandas as pd
+from scipy.stats import spearmanr
 
 # One parser for the "My own order" slot, shared with `agreement.py`, so the two never read
 # the same lines two different ways.
@@ -49,9 +50,15 @@ SHOWN = 10  # how many disagreements to show per movie
 DEFINITION = ("A disagreement is a movie-tag pair whose rank under score() and its rank in the "
               "judge's list differ by at least %d. Every list is ranked best first, with ties "
               "broken alphabetically." % GAP)
+SET_WIDE = 25  # how many rows the set-wide biggest-disagreements table shows
 CSS = """body { font-family: Helvetica, Arial, sans-serif; margin: 20px; }
 table { border-collapse: collapse; margin-bottom: 12px; }
-th, td { border: 1px solid #999999; padding: 4px 8px; text-align: left; }"""
+th, td { border: 1px solid #999999; padding: 4px 8px; text-align: left; }
+.movie { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+.side { min-width: 280px; }
+.note { color: #555555; font-size: 0.9em; max-width: 900px; }
+details.compare { border: 1px solid #999999; padding: 8px 12px; margin-bottom: 24px; }
+details.compare > summary { font-size: 1.2em; font-weight: bold; cursor: pointer; }"""
 
 
 def as_date(stamp):
@@ -138,7 +145,21 @@ def build(scores_path, judge_path, data_dir, writeup_path):
         gaps = [(tag, score_rank[tag], judge_rank[tag]) for tag in judge_rank
                 if abs(score_rank[tag] - judge_rank[tag]) >= GAP]
         gaps.sort(key=lambda g: (-abs(g[1] - g[2]), g[0]))
+        # Improvement 3 (student's): the values each method ranks by, over the compared set
+        # (tags the judge rated that also have a score), for the comparison section.
+        order = [t for t in mine.get(movie_id, [])]
+        own = {t: float(len(order) - i) for i, t in enumerate(order)
+               if t in student_score and t in dict(rated_tags)}
+        values = {
+            "judge": dict(rated_tags),
+            "counts": {t: int(counts.get(t, 0)) for t, _ in rated_tags},
+            "your order": own,
+            "score()": {t: student_score[t] for t, _ in rated_tags},
+        }
         out.append({
+            "id": movie_id,
+            "has_order": movie_id in mine,
+            "values": values,
             "title": "%s — %s ratings" % (titles.get(movie_id, "movie %d" % movie_id),
                                           "{:,}".format(int(rated.get(movie_id, 0)))),
             "people": people,
@@ -167,22 +188,183 @@ def list_html(tags):
     return "<ol>%s</ol>" % "".join("<li>%s</li>" % html.escape(t) for t in tags)
 
 
+def side_by_side(movie):
+    """The four ranked lists as columns of one table, row n holding each list's n-th tag."""
+    cols = [("By count", movie["counts"]), ("Your order", movie["mine"]),
+            ("The judge's order", movie["judge"]), ("Your score()", movie["score"])]
+    depth = max((len(tags) for _, tags in cols), default=0)
+    rows = [[n + 1] + [tags[n] if n < len(tags) else "" for _, tags in cols]
+            for n in range(depth)]
+    return table_html(["#"] + [name for name, _ in cols], rows)
+
+
+PAIRS = [("counts", "judge"), ("your order", "judge"), ("score()", "judge"),
+         ("score()", "your order")]
+
+
+def compare(a, b):
+    """Two methods on one movie, over the tags both rank. Ranks are re-taken within that
+    shared set (best = 1, ties alphabetical, as everywhere on this page). Returns None when
+    fewer than two tags are shared."""
+    common = sorted(set(a) & set(b))
+    if len(common) < 2:
+        return None
+    ra = ranked([(t, a[t]) for t in common])
+    rb = ranked([(t, b[t]) for t in common])
+    k = min(5, len(common))
+    top_a = {t for t in common if ra[t] <= k}
+    top_b = {t for t in common if rb[t] <= k}
+    va, vb = [a[t] for t in common], [b[t] for t in common]
+    rho = (spearmanr(va, vb).statistic
+           if len(common) >= 3 and len(set(va)) > 1 and len(set(vb)) > 1 else float("nan"))
+    gaps = {t: ra[t] - rb[t] for t in common}
+    return {"n": len(common), "k": k, "overlap": len(top_a & top_b), "rho": rho,
+            "mean_gap": sum(abs(g) for g in gaps.values()) / len(common),
+            "gaps": gaps, "ra": ra, "rb": rb}
+
+
+def fmt(x, spec="%.2f"):
+    return "–" if x != x else spec % x   # x != x is NaN
+
+
+def ties_share(values):
+    """Share of a movie's compared tags whose value equals another tag's value."""
+    vals = list(values.values())
+    return sum(vals.count(v) > 1 for v in vals), len(vals)
+
+
+def comparison_html(movies):
+    """The collapsible section at the top: summary, pair table, top five overall, set-wide
+    biggest disagreements."""
+    import statistics
+    n_tags = [len(m["values"]["judge"]) for m in movies]
+    tied = [ties_share(m["values"]["judge"]) for m in movies]
+    tied_s = [ties_share(m["values"]["score()"]) for m in movies]
+    no_order = [m for m in movies if not m["has_order"]]
+    thin_order = [m for m in movies if m["has_order"] and len(m["values"]["your order"]) < 2]
+    parts = ['<details class="compare" open><summary>How the rankings compare, across the %d '
+             "movies on this page</summary>" % len(movies)]
+    parts.append("<h3>Summary</h3><ul>")
+    parts.append("<li><b>Coverage.</b> %d movies; each is compared over the tags the judge "
+                 "rated that also have a score(): median %d tags, min %d, max %d.</li>"
+                 % (len(movies), statistics.median(n_tags), min(n_tags), max(n_tags)))
+    parts.append("<li><b>Ties.</b> %d of %d compared tags share their judge rating with another "
+                 "tag on the same movie (ratings are 1 to 5); %d of %d share their score(). "
+                 "Ranks break ties alphabetically; the rank correlation uses the values "
+                 "themselves, so tied tags share a rank there.</li>"
+                 % (sum(t for t, _ in tied), sum(n for _, n in tied),
+                    sum(t for t, _ in tied_s), sum(n for _, n in tied_s)))
+    parts.append("<li><b>Your own order.</b> Missing on %d movies (no line in the WRITEUP.md "
+                 "slot). Present but sharing fewer than two tags with the judge on %d: %s. Where "
+                 "present, it is compared only over the tags you ranked that the judge also "
+                 "rated.</li>"
+                 % (len(no_order), len(thin_order),
+                    html.escape(", ".join(m["title"].split(" — ")[0] for m in thin_order))
+                    or "none"))
+    parts.append("</ul>")
+
+    # pair table
+    rows = []
+    for a, b in PAIRS:
+        res = [compare(m["values"][a], m["values"][b]) for m in movies]
+        res = [r for r in res if r]
+        if not res:
+            rows.append(["%s vs %s" % (a, b), 0, "–", "–", "–", "–"])
+            continue
+        rhos = [r["rho"] for r in res if r["rho"] == r["rho"]]
+        rows.append(["%s vs %s" % (a, b), len(res),
+                     "%.2f of %.2f" % (sum(r["overlap"] for r in res) / len(res),
+                                       sum(r["k"] for r in res) / len(res)),
+                     fmt(sum(rhos) / len(rhos)) + " (%d movies)" % len(rhos) if rhos else "–",
+                     fmt(sum(r["mean_gap"] for r in res) / len(res)),
+                     "%d" % statistics.median([r["n"] for r in res])])
+    parts.append("<h3>Each pair, averaged over the movies where both rank at least two shared "
+                 "tags</h3>")
+    parts.append(table_html(["Pair", "Movies", "Top-five overlap (mean, of possible)",
+                             "Rank correlation (mean Spearman)", "Mean rank gap",
+                             "Median tags shared"], rows))
+    parts.append('<p class="note">Top-five overlap: of the two methods\' top five tags among '
+                 "the tags both rank (fewer than five when fewer are shared), how many are in "
+                 "both. Rank correlation: Spearman's rho between the two methods' values over "
+                 "the shared tags, 1 for the same order, 0 for unrelated, −1 for reversed; "
+                 "undefined when fewer than three tags or one method gives them all the same "
+                 "value. Mean rank gap: the average of |rank under one − rank under the other| "
+                 "over the shared tags, ranks re-taken within the shared set.</p>")
+
+    # top five overall
+    parts.append("<h3>The top five tags overall: the tags that most often make each method's "
+                 "top five</h3>")
+    tops = []
+    for method in ("counts", "your order", "judge", "score()"):
+        tally = {}
+        for m in movies:
+            v = m["values"][method]
+            if not v:
+                continue
+            r = ranked(list(v.items()))
+            for t, place in r.items():
+                if place <= 5:
+                    tally[t] = tally.get(t, 0) + 1
+        best = sorted(tally.items(), key=lambda kv: (-kv[1], kv[0]))[:5]
+        tops.append([method] + ["%s (%d)" % kv for kv in best] + [""] * (5 - len(best)))
+    parts.append(table_html(["Method", "1", "2", "3", "4", "5"], tops))
+    parts.append('<p class="note">The number after a tag is how many movies on this page have '
+                 "it in that method's top five.</p>")
+
+    # set-wide biggest disagreements
+    rows = []
+    for m in movies:
+        r = compare(m["values"]["score()"], m["values"]["judge"])
+        if not r:
+            continue
+        for t, g in r["gaps"].items():
+            rows.append((abs(g), m["title"].split(" — ")[0], t, r["ra"][t], r["rb"][t], g,
+                         m["values"]["judge"][t], m["values"]["score()"][t]))
+    rows.sort(key=lambda x: (-x[0], x[1], x[2]))
+    parts.append("<h3>Biggest disagreements across the page, score() against the judge "
+                 "(top %d by |gap|)</h3>" % SET_WIDE)
+    parts.append(table_html(["Movie", "Tag", "score() rank", "Judge rank",
+                             "Gap (score() − judge)", "Judge rating", "score()"],
+                            [[x[1], x[2], x[3], x[4], "%+d" % x[5], x[6], "%.3f" % x[7]]
+                             for x in rows[:SET_WIDE]]))
+    parts.append('<p class="note">Gap = score() rank − judge rank, with ranks taken over the '
+                 "tags both rank on that movie. Positive: score() put the tag lower than the "
+                 "judge did. Negative: score() put it higher.</p>")
+    parts.append("</details>")
+    return "\n".join(parts)
+
+
+def movie_panel(movie):
+    """The per-movie disagreement view that sits beside the four-column table."""
+    rows = []
+    for a, b in PAIRS:
+        r = compare(movie["values"][a], movie["values"][b])
+        rows.append(["%s vs %s" % (a, b)] +
+                    (["%d of %d" % (r["overlap"], r["k"]), fmt(r["rho"]), fmt(r["mean_gap"])]
+                     if r else ["–", "–", "–"]))
+    return ('<div class="side"><h3>This movie, method against method</h3>'
+            + table_html(["Pair", "Top-five overlap", "Rank correlation", "Mean rank gap"], rows)
+            + "<h3>Biggest disagreements, score() against the judge</h3>"
+            + table_html(["Tag", "score() rank", "Judge rank"], movie["gaps"]) + "</div>")
+
+
 def render(movies):
     """Build the page."""
     head = "<title>Results Viewer v0</title>\n<style>\n%s\n</style>" % CSS
-    body = ["<h1>Results Viewer</h1>", "<p>%s</p>" % html.escape(DEFINITION)]
+    body = ["<h1>Results Viewer</h1>", "<p>%s</p>" % html.escape(DEFINITION),
+            comparison_html(movies)]
     for movie in movies:
         body += [
             "<h2>%s</h2>" % html.escape(movie["title"]),
-            "<h3>By count</h3>", list_html(movie["counts"]),
-            "<h3>Your order</h3>", list_html(movie["mine"]),
-            "<h3>The judge's order</h3>", list_html(movie["judge"]),
-            "<h3>Your score()</h3>", list_html(movie["score"]),
-            "<h3>Tags on this movie</h3>",
+            # Improvement 2 (student's): the ranked lists side by side in one table, and
+            # Improvement 3's per-movie disagreement view beside it.
+            '<div class="movie"><div>%s</div>%s</div>' % (side_by_side(movie),
+                                                          movie_panel(movie)),
+            # Improvement 1 (student's): the every-application table starts collapsed.
+            "<details><summary><b>Tags on this movie</b>: %d applications by %d people "
+            "(click to expand)</summary>" % (len(movie["apps"]), movie["people"]),
             table_html(["Tag", "User", "Date"], movie["apps"]),
-            "<p>%d applications by %d people.</p>" % (len(movie["apps"]), movie["people"]),
-            "<h3>Biggest disagreements, score() against the judge</h3>",
-            table_html(["Tag", "score() rank", "Judge rank"], movie["gaps"]),
+            "</details>",
         ]
     body = "\n".join(body)
     return ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
