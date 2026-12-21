@@ -7,7 +7,7 @@ summarized as one-liners.
 <!-- transcript-session: 4a573503-f8ff-45ce-b572-a0141178a24a | 2026-11-13T06:10:12.899Z -->
 ## Session `4a573503` — 2026-11-13 06:10:12
 
-*84 user turns. Tool outputs and reasoning omitted.*
+*97 user turns. Tool outputs and reasoning omitted.*
 
 **User:**
 Okay, let's start. Before we do anything. Give me a bird's eye view of this assignment. What are we doing, How will we do it, why are we doing it where are we doing it how long will we do it for
@@ -2031,5 +2031,245 @@ yes please commit and push
 
 **Claude:**
 - 🔧 `Bash` — Write the transcript, commit step 5, push, and check for template updates
+The work is committed as `Part 2 step 5: criterion, judge run, scores.csv, agreement` and pushed. That includes `judge/criterion.md`, `judge/ratings_movies.csv`, `scores.csv` and `agreement.csv`. The template has no updates.
+
+Four step 5 slots are left:
+1. One criterion you considered for the judge and rejected, and why.
+2. How the judge skill is built.
+3. What happens when you run `/judge`.
+4. Why a skill.
+
+The first is about your own decision, so it comes first.
+
+Before settling on your paragraph, what other criterion did you consider for the judge, and why did you reject it?
+
+**User:**
+when did I make this decision for the judge?
+
+**Claude:**
+You didn't, at least not out loud here. You dictated your paragraph in one go, and no alternative came up in this session. The transcript has no rejected criterion for you to point to.
+
+The slot still needs one. It's fine to answer it now: think of a different way you could have told the judge what "best describes" means, and say why your paragraph is better. Just be honest that you're weighing it now rather than claiming you weighed it before the run. Anything you add now goes into the transcript too.
+
+Some angles to think through, with no suggestion of which one: what your paragraph says should rate high, what it says should rate low, and how it treats actor names. Any of those could have been written differently.
+
+What's one criterion you could have given the judge instead, and why is yours better?
+
+**User:**
+ohhh okay I see, 
+
+I thought about judging tags by viewer ratings or sentiment, but dropped it since liking a movie isn't the same as describing what it's about and the judge doesn't see rating stats anyway. Sticking to how well a tag fits the film keeps things independent and separates opinion from description.
+
+**Claude:**
+- 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/WRITEUP.md
+I wrote it in unchanged:
+
+```
+**One criterion I considered for the judge and rejected, and why** (...)**:** I thought about judging tags by viewer ratings or sentiment, but dropped it since liking a movie isn't the same as describing what it's about and the judge doesn't see rating stats anyway. Sticking to how well a tag fits the film keeps things independent and separates opinion from description.
+```
+
+The next three slots are about the judge skill. All three are prose, so they're yours, but I'm happy to go through the files with you. The skill is made of these files:
+
+- [.claude/skills/judge/SKILL.md](.claude/skills/judge/SKILL.md), the skill itself, a few lines long;
+- [judge/README.md](judge/README.md), the page it points to;
+- [judge/system.md](judge/system.md), the system prompt;
+- [judge/judge.py](judge/judge.py), the loop;
+- [judge/criterion.md](judge/criterion.md), [judge/movies.csv](judge/movies.csv) and [judge/vocabulary.txt](judge/vocabulary.txt), its inputs.
+
+Open them and ask me what any line does.
+
+When you're ready, start with the first slot, in about 150 words: how is the judge skill built, meaning which files it's made of and what each one does?
+
+**User:**
+give mea. quick recap of what we have done and where we are
+give mea. quick recap of what we have done and where we are
+
+**Claude:**
+- 🔧 `Bash` — Show recent commits, status, and template updates
+- 🔧 `Read` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/WRITEUP.md
+Here's where things stand.
+
+**Done, committed and pushed:**
+- **Part 0:** three predictions.
+- **Part 1:** your cut rule and the one you rejected, the README finding, the comparison with the real rule, and two checks that matched.
+- **Part 2, steps 1–5:**
+  - your movie (The Passion of the Christ), your order of its tags, and the misleading tag (`based on a myth`);
+  - the figure and the two tables;
+  - your `score()` and cleaning rule;
+  - your ten movies and your order of each;
+  - the judge criterion and the judge run;
+  - `scores.csv` and the agreement numbers: own order 3.38, score 2.99, popularity 2.95.
+
+**Done but not committed:** the slot for the criterion you rejected for the judge (viewer ratings or sentiment).
+
+**Where we are:** Part 2, step 5, the three judge-skill slots: how it's built, what running it does, and why a skill.
+
+**Still to come in Part 2:**
+- **Step 6:** run the viewer, make three improvements, and explain three disagreements plus one pattern.
+- The MovieLens visit slot: make an account, rate your movie, add a tag.
+- After that: Predictions revisited, Part 3, and Part 4.
+
+The template has no updates.
+
+For the first skill slot, in about 150 words: how is the judge skill built, meaning which files it's made of and what each one does? The file list is in my last message, and I can explain any line.
+
+**User:**
+okay, lett's go
+
+**Claude:**
+Let's open the files together so you have what you need for the slot.
+- 🔧 `Bash` — Show the skill file, the system prompt, and an outline of the judge loop
+Here's what each piece does, in plain facts. How you put it together in the slot is up to you.
+
+- **`.claude/skills/judge/SKILL.md`** is the skill itself. Its top lines give a name (`judge`) and a one-line description, which is how I know when `/judge` applies. The body is three sentences that tell me to read `judge/README.md` and follow it.
+- **`judge/README.md`** is the instructions page: what the two prompts are, which files exist, how to run it, what it writes, and what I may and may not say about the result.
+- **`judge/system.md`** is the system prompt, the same for everyone. It tells the judge to apply the criterion as written, even where it would rate differently, and to answer only in `tag, rating` lines from 1 to 5.
+- **`judge/criterion.md`** is your paragraph, the only part that differs between students.
+- **`judge/movies.csv`** holds the 100 movies, each as `id, description, tags`, with tags in alphabetical order and no counts.
+- **`judge/vocabulary.txt`** is the 300 tags the judge may rate.
+- **`judge/judge.py`** is the loop, with these main pieces:
+  - `is_shipped()`, line 51, refuses to run while your criterion is still the template's;
+  - `my_movies()`, line 56, adds your ten movies from `WRITEUP.md`;
+  - `judge_item()`, line 77, sends one movie to `claude -p` with no tools and no settings, and asks again if ratings came back missing;
+  - `main()`, line 99, runs it all, five at a time, and writes `judge/ratings_movies.csv`.
+
+Ask me about any line you want.
+
+In about 150 words and your own words: how is the judge skill built, meaning which files it's made of and what each one does?
+
+**User:**
+The skill starts at .claude/skills/judge/SKILL.md, which names the judge command, gives a trigger description, and points to judge/README.md as the place with all the details about the skill. The two prompts that shape the system in system.md tells the judge to apply criterion as written and where to rate differently. Criterion is where my individual way of judging is installed. The inputs live in movies.csv Lastly, judge.py wires the loop together.
+
+**Claude:**
+- 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/WRITEUP.md
+I wrote it in unchanged, adding only the full stop after "movies.csv":
+
+```
+The skill starts at .claude/skills/judge/SKILL.md, which names the judge command, gives a trigger description, and points to judge/README.md as the place with all the details about the skill. The two prompts that shape the system in system.md tells the judge to apply criterion as written and where to rate differently. Criterion is where my individual way of judging is installed. The inputs live in movies.csv. Lastly, judge.py wires the loop together.
+```
+
+One thing doesn't match the file. Your second sentence says `system.md` tells the judge "where to rate differently." The file says:
+
+> Apply it as written, including where it disagrees with how you would rate tags yourself.
+
+That tells the judge to follow your criterion even where it would rate differently itself, not where to rate differently.
+
+You might also want to add two pieces it doesn't cover yet: the second prompt (the user prompt built per movie) and `vocabulary.txt`. Those are optional.
+
+Do you want to change that second sentence, or leave it as it is?
+
+**User:**
+change it to "even where it would rate differently itself"
+
+**Claude:**
+- 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/WRITEUP.md
+The sentence now reads:
+
+```
+The two prompts that shape the system in system.md tells the judge to apply criterion as written even where it would rate differently itself.
+```
+
+The next slot is "What happens when I run `/judge`, from the first check to the CSV," in about 150 words.
+
+The source for it is the section **"What happens when you run it"** in [judge/README.md](judge/README.md), eight numbered steps. Our actual run is also evidence you can use. It printed:
+
+```
+movies.csv is rated against judge/criterion.md.
+110 items, 1,527 tag ratings, on claude-sonnet-5, 5 at a time.
+110 items rated on claude-sonnet-5, 1,527 tag ratings; 0 came back short.
+$0.90, 88 seconds.
+```
+
+In your own words: what happens when you run `/judge`, from the first check to the CSV?
+
+**User:**
+is that prompt better?
+
+**Claude:**
+If you mean your revised sentence: it now matches what `system.md` says. That was the only problem I flagged, so that's fixed. Whether the paragraph reads well is your call.
+
+One more factual point, if you want it. The sentence starts "The two prompts that shape the system in system.md...". But only one of the two prompts is in `system.md`, the system prompt. The other, the user prompt, isn't a file. `judge.py` builds it fresh for each movie from your criterion, the movie's description, and its tags. You can leave it or change it.
+
+Then, for the next slot: what happens when you run `/judge`, from the first check to the CSV?
+
+**User:**
+change it to "the system prompt in system.md tells"
+
+**Claude:**
+- 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/WRITEUP.md
+That sentence now reads:
+
+```
+The system prompt in system.md tells the judge to apply criterion as written even where it would rate differently itself.
+```
+
+Next is the "What happens when I run `/judge`" slot. Base it on the eight steps in the "What happens when you run it" section of [judge/README.md](judge/README.md), and our run's printed lines if you want them.
+
+What happens when you run `/judge`, from the first check to the CSV?
+
+**User:**
+show me the eight steps from the README
+
+**Claude:**
+Here they are, quoted from the "What happens when you run it" section of [judge/README.md](judge/README.md):
+
+> 1. **It checks the items file is there.** A misspelled path stops the run with one line, before anything else happens.
+> 2. **It checks your criterion**: `criterion_users.md` when the items file is named `users.csv`, and `criterion.md` for every other name. While that file still says what the template's copy said, word for word, the run stops: the criterion is graded and is yours to write. Only the whole paragraph counts as unchanged, so your own paragraph is yours even if it happens to open with the same few words.
+> 3. **It reads the items file.** For `movies.csv` it also reads your ten movies out of the "My ten movies" slot in `WRITEUP.md` and describes them by the same rule. If that slot has no lines starting with a movieId, it says so and rates the file's own items only.
+> 4. **It says which criterion it read, and what it is about to ask for**: how many items, and how many tag ratings. Part 3 asks you to keep an eye on that number.
+> 5. **It asks.** One `claude -p` session per item, with no tools, no settings, no memory of this repo and no session file left behind, reading its prompt on standard input. The session sees your criterion, the one item and its tags, and nothing else: no counts and none of your scores. That is what makes its answer independent of yours.
+> 6. **It reads the answers back.** One `tag, rating` line per tag, with the rating 1 to 5, and nothing else on the line.
+> 7. **It asks once more** about any item that came back with fewer ratings than it had tags. A session can stop half way down its list and still exit as though it had finished. The first answer for a tag is the one kept, so a second ask can only fill holes.
+> 8. **It writes the file and prints two lines**: items rated, tag ratings and how many items came back short, then the cost and the seconds. The same two lines go into `ratings_movies.log`.
+
+Our run matched them. Step 4 printed "110 items, 1,527 tag ratings", and step 8 printed "0 came back short" and "$0.90, 88 seconds."
+
+In your own words: what happens when you run `/judge`?
+
+**User:**
+Running /judge checks my files and custom criterion, Blindly asks Claude for 1–5 tag ratings on each movie (plus my ten, retrying any missing ones once), and saves the results to a CSV and log.
+
+**Claude:**
+- 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/WRITEUP.md
+I wrote it in unchanged. That was your mention of `/judge`, not a request to run it, so I didn't run it again.
+
+```
+**What happens when I run `/judge`, from the first check to the CSV (about 150 words):**
+
+Running /judge checks my files and custom criterion, Blindly asks Claude for 1–5 tag ratings on each movie (plus my ten, retrying any missing ones once), and saves the results to a CSV and log.
+```
+
+The last skill slot is "Why a skill," in about 100 words. It asks two things:
+1. What a skill like this gives you that a script alone, or a prompt alone, doesn't.
+2. Where you'd use one next.
+
+Some context, as facts only. The script is `judge.py`. The prompt is `system.md` plus your criterion. The skill is `SKILL.md`, which tells me when it applies and points me to the README's rules. Those rules cover how to run it, never rerunning without `--force`, and what I may and may not say about the results.
+
+Why a skill, and where would you use one next?
+
+**User:**
+A skill tells Claude when to step in and sets the ground rules e.g when to run, not to re-run and waste credits, and what it can or can't say afterward. These are things a script by itself doesn't manage and a prompt alone doesn't carry over. I'd use one next for the people-tags part of this project, or any routine check where I want the same habits every time.
+
+**Claude:**
+- 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/WRITEUP.md
+I wrote it in unchanged:
+
+```
+**Why a skill: ...:**
+
+A skill tells Claude when to step in and sets the ground rules e.g when to run, not to re-run and waste credits, and what it can or can't say afterward. These are things a script by itself doesn't manage and a prompt alone doesn't carry over. I'd use one next for the people-tags part of this project, or any routine check where I want the same habits every time.
+```
+
+That fills every step 5 slot. There's one small fact in your favour here: Part 3 really does reuse this same skill, on `judge/users.csv`.
+
+Next is **step 6, the viewer**. I'll run `results_viewer.py` and open `movie_results.html` for you.
+
+Shall I commit and push step 5's slots first?
+
+**User:**
+yes please commit and push
+
+**Claude:**
+- 🔧 `Bash` — Write the transcript, commit, push, and check for template updates
 
 <!-- end-session: 4a573503-f8ff-45ce-b572-a0141178a24a -->
