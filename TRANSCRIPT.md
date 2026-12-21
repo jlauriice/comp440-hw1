@@ -7,7 +7,7 @@ summarized as one-liners.
 <!-- transcript-session: 4a573503-f8ff-45ce-b572-a0141178a24a | 2026-11-13T06:10:12.899Z -->
 ## Session `4a573503` — 2026-11-13 06:10:12
 
-*122 user turns. Tool outputs and reasoning omitted.*
+*129 user turns. Tool outputs and reasoning omitted.*
 
 **User:**
 Okay, let's start. Before we do anything. Give me a bird's eye view of this assignment. What are we doing, How will we do it, why are we doing it where are we doing it how long will we do it for
@@ -3448,5 +3448,137 @@ keep it as written, commit and push, then we can go pack to the slot that's back
 
 **Claude:**
 - 🔧 `Bash` — Write the transcript, commit, push, and check for template updates
+Kept as written, committed as `Part 2 step 6: three disagreements and the high-level pattern`, and pushed. The template has no updates.
+
+**The blank slot is the MovieLens visit.** It asks, in about 100 words, what you learned about how MovieLens collects ratings and tags, from doing it yourself. The steps are:
+1. Make an account at movielens.org.
+2. Rate The Passion of the Christ.
+3. Add one tag to it.
+4. Notice how the site asks for each: where the controls are, what it suggests, and what it makes easy or hard.
+
+I can't do the visit for you. The account and the observations have to be yours.
+
+Have you done it yet? If so, what did you notice about how the site collects ratings and tags?
+
+**User:**
+I hadn't done this, thanks for catching it.
+
+**Claude:**
+No problem. It's quick:
+
+1. Go to **movielens.org** and sign up. It asks you to rate some movies before it lets you in. That's part of what you're observing.
+2. Search for **The Passion of the Christ (2004)**, rate it, and add one tag.
+3. As you go, note how the site asks for ratings and how it asks for tags. Look at where each control sits, whether it suggests tags, and what it makes easy or hard.
+
+One thing you may want to compare: in Part 0, your reason for prediction 2 described the site as making you "scroll down past some text describing the movie" to add a tag. The visit lets you check that. A different result goes in "Predictions revisited", not in the locked prediction.
+
+When you're back, tell me what you noticed and I'll write it into the slot. After that comes the Part 2 checkpoint, then "Predictions revisited", then Part 3.
+
+**User:**
+Done! I think the tags were kind of hidden. I had to scroll to get there. Overall the site is very buggy and overall the user experience is pretty bad.
+
+**Claude:**
+- 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/WRITEUP.md
+I wrote it in unchanged:
+
+```
+**What I learned about how MovieLens collects ratings and tags, from rating and tagging my movie myself (about 100 words):** I think the tags were kind of hidden. I had to scroll to get there. Overall the site is very buggy and overall the user experience is pretty bad.
+```
+
+The slot asks about both ratings and tags. Your answer covers tags only. You could add how the site asked for your rating: for example, the sign-up step, or where the stars sit compared with the tag box. That's optional.
+
+With this filled, every Part 2 slot has an answer, so the Part 2 checkpoint is next. It runs `run_all.py`, reviews the slots, saves the transcript, then commits `Part 2 done` and pushes.
+
+Do you want to add anything about ratings first, or run the checkpoint now?
+
+**User:**
+Putting a rating was pretty simple, it was suspicious that they thought i would rate it a 3 star just based off one question of me distributing 3 points among 6 genres/ and that was placed right under the stars for me to vote, which made me feel a bit prepursuaded
+
+**Claude:**
+- 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/WRITEUP.md
+- 🔧 `Skill` — checkpoint
+- 🔧 `Bash` — Run the full check and show its missing-items list
+- 🔧 `Bash` — Check the full output for errors and list its section headers
+The checkpoint stops at step 1.
+
+`run_all.py` printed 937 lines with no errors. The full output is saved at /private/tmp/claude-501/s/449821119311/scratchpad/runall.txt. It's too long to paste: sections (1) through (6) of Part 2 alone run to about 860 lines. Here is its closing list:
+
+```
+== what is missing ==
+  part 3: not started (part3_users.py).
+  Predictions revisited: Which of my three predictions were wrong, and what I make of each miss is still XXXX.
+  part 3: not started, 9 slots still XXXX.
+  part 4: not started, 7 slots still XXXX.
+
+1 missing in the parts you have reached.
+```
+
+So **"Predictions revisited"** is the current step. It sits right after Part 2, so `Part 2 done` waits until it's filled. All of your Part 2 slots are filled, including the MovieLens one. I fixed one spelling there: "prepursuaded" became "prepersuaded".
+
+Here's the evidence for each prediction, from your own outputs:
+- **(1) Creed II's top tags:** Creed II isn't in this dataset. The closest is `Creed (2015)`, whose ten most-used tags you ranked in step 4.
+- **(2) 21 in 100 ever tag:** `part1_data.py` section (b) printed 14,019 of 23,443 (59.8%). `data/make_compact.py` keeps every tagger.
+- **(3) One person can take over a tag list:** section (b) printed a maximum of 287,198 tag applications by one user. On your movie, the heaviest tagger made 9.4% of the applications (`part2_tags.py`, section (2)).
+
+Which of your three predictions were wrong, and what do you make of each miss?
+
+**User:**
+so is this part two? or not really
+
+**Claude:**
+Not really. "Predictions revisited" is its own section in `WRITEUP.md`, sitting between Part 2 and Part 3. It looks back at your Part 0 predictions now that you have the results from Parts 1 and 2.
+
+`run_all.py` counts it as part of what you've reached, because everything it needs is already done. So the checkpoint won't call Part 2 finished until it's filled. Once you answer it, I'll commit `Part 2 done` and we move to Part 3.
+
+It's one slot: which of your three predictions were wrong, and what you make of each miss. The evidence is in my last message.
+
+**User:**
+what were my predictions ?
+
+**Claude:**
+Here are your three predictions from Part 0, quoted from `WRITEUP.md`:
+
+**(1)** Creed II (2018). Three most used tags are "boxing", "Michael B. Jordan", "Creed".
+*Why:* "boxing" because the movie is about a boxer… "Michael B. Jordan" because he is the main actor… "Creed" because it's the name of the movie and part of a franchise.
+
+**(2)** I predict a low number of people actually added a tag, perhaps 21 in every 100 people ever added a tag.
+*Why:* adding a tag requires a user to scroll down past some text describing the movie… not lower than 21 because this dataset is coming from people who have ranked at least 20 movies…
+
+**(3)** So actually my answer is yes, it's possible.
+*Why:* if this person is the only one to put a tag on the movie then absolutely yes… Also, yes if they are the first person to put tags and they put the first 30 tags…
+
+Which of these were wrong, and what do you make of each miss?
+
+**User:**
+what were the actual results on 2 and 3
+
+**Claude:**
+Here's what your scripts printed. Whether each counts as a miss is for you to decide.
+
+**(2) How many in 100 ever added a tag.** From `part1_data.py`, section (b):
+```
+users who rated anything: 23,443; of them ever applied a tag: 14,019 (59.8%)
+```
+For context, `data/README.md` says `make_compact.py` kept all 14,019 eligible taggers and filled the rest with a random sample of non-taggers. The full 32M dataset, in the README's table, has 15,848 tagging users out of 200,948.
+
+**(3) Can one person take over a movie's tag list.** Two outputs bear on it:
+- `part1_data.py`, section (b): one user made 287,198 tag applications across the whole set. The median tagger made 5.
+- `part2_tags.py`, section (2): on The Passion of the Christ, the heaviest tagger made 41 of 436 applications (9.4%), and the top ten together made 42.7%.
+
+Neither of these measures one person's share of a single movie across the whole set. If you want that, I can print, for each movie, the largest share any one user holds. I'd ask your expectation first.
+
+Which predictions were wrong, and what do you make of each miss?
+
+**User:**
+I can't comment on number 1 bc of the lack of data, but for 2 and 3... 
+
+(2) was wrong, way more people in the compact set tagged than I guessed, mostly because the dataset kept all eligible taggers and only sampled non-taggers, whereas the full data is actually way lower than my guess.
+
+(3) isn't really a miss yet, just unproven, heavy taggers clearly dominate overall and a small group can take a big slice of one movie, though one person hasn't actually taken over a single movie's list in what we've checked.
+
+**Claude:**
+- 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/WRITEUP.md
+- 🔧 `Bash` — Rerun the full check and show what is missing
+- 🔧 `Bash` — Write the transcript and show its last line
 
 <!-- end-session: 4a573503-f8ff-45ce-b572-a0141178a24a -->
