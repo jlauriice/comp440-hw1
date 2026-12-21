@@ -106,21 +106,21 @@ An order line looks like `296: nonlinear, hit men, dark comedy, ...`, the tags b
 49530: Civil War, Africa, journalism, Jennifer Connelly, Leonardo DiCaprio, smuggling, action, war, corruption, slavery
 6383: Paul Walker, Cars, cars, Eva Mendes, street race, not as good as the first, crappy sequel, tuning, miami, dumb
 
-**One criterion I considered for the judge and rejected, and why** (the one I used is in `judge/criterion.md`)**:** XXXX
+**One criterion I considered for the judge and rejected, and why** (the one I used is in `judge/criterion.md`)**:** I thought about judging tags by viewer ratings or sentiment, but dropped it since liking a movie isn't the same as describing what it's about and the judge doesn't see rating stats anyway. Sticking to how well a tag fits the film keeps things independent and separates opinion from description.
 
 **Agreement. The number `agreement.py` gives for your `score()`, for popularity and for your own order, and which of the three came closest to the judge:** 3.38 for own order, 2.99 for score and 2.95 for popularity. My own order was surprisingly the closest. (numbers from `agreement.py`)
 
 **How the judge skill is built: the files it is made of and what each one does (about 150 words):**
 
-XXXX
+The skill starts at .claude/skills/judge/SKILL.md, which names the judge command, gives a trigger description, and points to judge/README.md as the place with all the details about the skill. The system prompt in system.md tells the judge to apply criterion as written even where it would rate differently itself. Criterion is where my individual way of judging is installed. The inputs live in movies.csv. Lastly, judge.py wires the loop together.
 
 **What happens when I run `/judge`, from the first check to the CSV (about 150 words):**
 
-XXXX
+Running /judge checks my files and custom criterion, Blindly asks Claude for 1–5 tag ratings on each movie (plus my ten, retrying any missing ones once), and saves the results to a CSV and log.
 
 **Why a skill: what a skill like this gives you that a script or a prompt alone does not, and where you would use one next (about 100 words):**
 
-XXXX
+A skill tells Claude when to step in and sets the ground rules e.g when to run, not to re-run and waste credits, and what it can or can't say afterward. These are things a script by itself doesn't manage and a prompt alone doesn't carry over. I'd use one next for the people-tags part of this project, or any routine check where I want the same habits every time.
 
 ### The viewer and the disagreements
 
