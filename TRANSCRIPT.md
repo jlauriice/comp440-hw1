@@ -7,7 +7,7 @@ summarized as one-liners.
 <!-- transcript-session: 4a573503-f8ff-45ce-b572-a0141178a24a | 2026-11-13T06:10:12.899Z -->
 ## Session `4a573503` — 2026-11-13 06:10:12
 
-*97 user turns. Tool outputs and reasoning omitted.*
+*115 user turns. Tool outputs and reasoning omitted.*
 
 **User:**
 Okay, let's start. Before we do anything. Give me a bird's eye view of this assignment. What are we doing, How will we do it, why are we doing it where are we doing it how long will we do it for
@@ -2271,5 +2271,1047 @@ yes please commit and push
 
 **Claude:**
 - 🔧 `Bash` — Write the transcript, commit, push, and check for template updates
+The work is committed as `Part 2 step 5: rejected criterion and the three judge-skill slots` and pushed. The template has no updates.
+
+**Step 6: the viewer.** `results_viewer.py` builds `movie_results.html`, a page that compares the four rankings (counts, your own order, the judge, your `score()`). It covers your ten movies and the 20 least-rated movies the judge saw. It's a rough first draft on purpose: finding what's useful and what gets in the way is your job.
+
+It will be the first time you see the judge's ratings movie by movie.
+
+Before I build it: what do you expect the page to show when you put your `score()` next to the judge?
+
+**User:**
+I expect my score and the judge to match on the obvious tags, then drift on borderline ones because my formula uses crowd data while the judge reads the criterion cold, with more swings on the 20 least-rated movies.
+
+**Claude:**
+- 🔧 `Bash` — Build the results page and open it in the browser
+The page is built and open in your browser: [movie_results.html](movie_results.html). `results_viewer.py` ran without errors.
+
+I haven't looked at its contents. It shows the judge's ratings, and those reach you through the page, not through me. If you want to know what any part of the page is, ask and I'll explain it.
+
+Take some time with it, especially your ten movies and the 20 least-rated ones.
+
+For the slot: what's one thing the page showed you that was useful, and one thing about it that got in your way?
+
+**User:**
+lmao what a long page
+
+**Claude:**
+It covers 30 movies: your ten and the 20 least-rated movies the judge saw. Each movie has its four rankings.
+
+Is the length the thing that got in your way? If so, that's half the slot. What would you want the page to do about it?
+
+The other half is one thing on the page that was useful.
+
+**User:**
+how is score made again, in one short sentence please
+
+**Claude:**
+Your `score()` is the number of distinct users who applied the cleaned tag to the movie, divided by log(1 + the number of movies carrying that tag).
+
+**User:**
+Perfect
+
+**Claude:**
+Good. Back to the page: what's one thing it showed you that was useful, and one thing about it that got in your way?
+
+**User:**
+What got in the way was all the individual tags being listed like this, it made this doc unnecesarily long and tedious to scroll through. What was useful was understanding exactly how each of the rankings came out. It was fascinating to see just how different each came out. More analysis of the deviation etc would have been helpful
+
+**Claude:**
+- 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/WRITEUP.md
+I wrote it in unchanged. The only changes are fixing "unnecesarily" and adding a full stop:
+
+```
+**One thing `movie_results.html` showed me that was useful, and one thing about it that got in my way:** What got in the way was all the individual tags being listed like this, it made this doc unnecessarily long and tedious to scroll through. What was useful was understanding exactly how each of the rankings came out. It was fascinating to see just how different each came out. More analysis of the deviation etc would have been helpful.
+```
+
+You've named two problems: the page is too long to scroll, and it gives no measure of how far the rankings deviate. Each could become one of your three improvements. I'll make one change at a time, exactly as you specify it.
+
+Start with whichever you like. For that problem, what should the fixed page show instead?
+
+**User:**
+It should make the table with the tags expandable and collapsable.  And it should add a colapsable section on how each ranking compares with each other with general data analysis
+
+**Claude:**
+I'll do these one at a time, starting with the collapsible tables. The comparison section comes next, and it needs a decision from you first.
+- 🔧 `Bash` — Show the page-building part of the viewer
+- 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/results_viewer.py
+- 🔧 `Bash` — Rebuild the page, count collapsible sections, and reopen it
+The first change is made. On each of the 30 movies, the "Tags on this movie" table, which lists every single application with its user and date, now starts collapsed. Its header line still shows the totals, for example "Tags on this movie: 436 applications by 102 people (click to expand)". Click it to open the table.
+
+Here's how I read your request. Only that long table collapses. The four ranking lists and the "Biggest disagreements" table stay visible. If you meant something else, such as collapsing each movie as a whole, tell me.
+
+The page is rebuilt and reopened in your browser. It's a 3-line change in [results_viewer.py:181-185](results_viewer.py#L181-L185).
+
+Take a look. If it's what you wanted, give me Improvement 1 in your words: what the page wouldn't let you see, what you had me change, and what the changed page shows that the first draft didn't.
+
+**User:**
+Perfect, another improvement, let's have the 3 lists side by side in one table instead of having all that whitespace to the right.
+
+**Claude:**
+- 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/results_viewer.py
+- 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/results_viewer.py
+- 🔧 `Bash` — Rebuild the page with the side-by-side table and reopen it
+The second change is made, and the page is rebuilt and reopened. On each movie, the ranked lists now sit side by side in one table:
+
+```
+#  | By count | Your order | The judge's order | Your score()
+1  | ...      | ...        | ...               | ...
+```
+
+Row *n* holds each list's *n*-th tag. A list with fewer than ten tags leaves its lower cells blank.
+
+You said three lists, but the page has four: counts, your order, the judge's order, and your `score()`. I put all four in the table. If you meant to drop one, tell me which.
+
+That's 30 movies with the table, and the code is `side_by_side()` in [results_viewer.py](results_viewer.py).
+
+You now have two improvements to log. Start with Improvement 1, the collapsed table: what the page wouldn't let you see, what you had me change, and what the changed page shows.
+
+**User:**
+okay let's continue
+
+**Claude:**
+We'll log the improvements later. Both are on the page, and the Improvement 1 and 2 slots stay open until you give me your words.
+
+Your third request was a collapsible section on **how each ranking compares with the others, with general data analysis**. Before I build it, I need you to pin down what it should measure. How a disagreement is measured is your call. For example:
+- **Which pairs:** each method against the judge only, or every pair of the four?
+- **What measure:** how many top-five tags they share, how far apart each tag's ranks are, a rank correlation, or something else?
+- **At what level:** per movie, an overall summary across the 30 movies, or both?
+
+What should the comparison section show?
+
+**User:**
+no, let's log them now please
+
+**Claude:**
+Let's do Improvement 1, the collapsed table. The slot asks for three things:
+
+1. What the first page wouldn't let you see.
+2. What you had me change.
+3. What the changed page shows that the first draft didn't.
+
+You've already said some of this. Earlier you told me that listing every tag "made this doc unnecessarily long and tedious to scroll through." You can reuse that or put it differently. It has to be in your words.
+
+What's Improvement 1?
+
+**User:**
+Yeah I told you in my own words, can you please piece it together
+
+**Claude:**
+I can assemble the parts you've already said, word for word. I can't add words of my own. You've said the first two parts, so I've put those in:
+- 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/WRITEUP.md
+```
+**Improvement 1:** What got in the way was all the individual tags being listed like this, it made this doc unnecessarily long and tedious to scroll through. It should make the table with the tags expandable and collapsible.
+```
+
+Both sentences are yours, unchanged. I only fixed "collapsable" to "collapsible".
+
+The third part is still missing: what the changed page shows that the first draft didn't. You haven't said that yet, so I can't piece it together. One sentence is enough.
+
+What does the changed page show, or let you do, that the first draft didn't?
+
+**User:**
+Now it shows a nice little arrow where you can click and it expands all the tags, pretty neat
+
+**Claude:**
+- 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/WRITEUP.md
+- 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/WRITEUP.md
+Improvement 1 is complete:
+
+```
+**Improvement 1:** What got in the way was all the individual tags being listed like this, it made this doc unnecessarily long and tedious to scroll through. It should make the table with the tags expandable and collapsible. Now it shows a nice little arrow where you can click and it expands all the tags, pretty neat.
+```
+
+I started Improvement 2 the same way, from what you said when you asked for it:
+
+```
+**Improvement 2:** Let's have the 3 lists side by side in one table instead of having all that whitespace to the right.
+```
+
+There are two gaps:
+- It says "3 lists", but the table has four columns: counts, your order, the judge's order, and `score()`. Fix the number if you want it accurate.
+- It's missing the third part: what the changed page shows that the first draft didn't.
+
+What does the side-by-side table show you that the separate lists didn't?
+
+**User:**
+Edit to 4 lists, Now it shows a table with each movie tags's lists depending on the method, making it easier to glance through
+
+**Claude:**
+- 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/WRITEUP.md
+Improvement 2 now reads:
+
+```
+**Improvement 2:** Let's have the 4 lists side by side in one table instead of having all that whitespace to the right. Now it shows a table with each movie tags's lists depending on the method, making it easier to glance through.
+```
+
+Both of those slots are complete.
+
+For **Improvement 3**, your comparison section, I still need you to say what it measures:
+- **Which pairs:** each method against the judge, or every pair of the four?
+- **What measure:** shared top-five tags, the gap between a tag's ranks, a rank correlation, or something else?
+- **At what level:** per movie, a summary across all 30, or both?
+
+What should the comparison section show?
+
+**User:**
+what do you recommend?
+
+**Claude:**
+I'll leave that one to you. How the comparison is measured is part of what's graded. Here's what each option computes, in no particular order:
+
+- **Shared top five:** of two methods' top five tags, how many appear in both, from 0 to 5. It's the same idea as `agreement.py`, but between any two methods.
+- **Rank gap per tag:** for each tag, the difference between where two methods ranked it. Large gaps point to specific tags. The page already shows this for `score()` against the judge, under "Biggest disagreements".
+- **Rank correlation (Spearman):** one number from −1 to 1 for how similarly two methods order all the shared tags. 1 means the same order, 0 means unrelated.
+
+On the other two choices:
+- **Pairs:** "Each against the judge" means 3 comparisons. "Every pair" means 6, which includes your order against `score()`.
+- **Level:** "Per movie" lets you find the movies where methods split. "A summary across all 30" gives the overall picture. "Both" makes a longer section, but it's collapsible.
+
+What do you want to learn from this section: where the methods split, how much they agree overall, or something else?
+
+**User:**
+Okay, Update the results viewer so it keeps the four rankings side by side in one table and adds a comparison section on top that starts with a short overall summary across the viewed movies (noting coverage, ties, any missing manual rankings, and the top five tags overall), compares counts, my own order, and my score() against the judge—plus a quick note on score() versus my own order—using top-five overlap, rank correlation, mean rank gap, and rank gaps, and includes both a set-wide biggest-disagreements table (with a gap column) and a quick per-movie disagreement view next to the table so I can easily spot where my formula is actually helping or missing.
+
+**Claude:**
+- 🔧 `Bash` — Show the viewer's header, constants and styles
+This is a big change, so I'll build it in one go and then tell you every choice I had to make along the way.
+- 🔧 `Bash` — Add the comparison section and per-movie panel to the viewer, rebuild, and check
+- 🔧 `Bash` — Open the rebuilt results page
+The page is rebuilt and open. It ran cleanly: the comparison section sits at the top, and all 30 movies have a disagreement panel next to their table. I haven't read the numbers it shows.
+
+**What I built, to your spec:**
+- A collapsible comparison section at the top, open by default. It contains:
+  - **Summary:** coverage, ties, and where your own order is missing or too thin to compare.
+  - **Pair table:** counts, your order, and `score()` each against the judge, plus `score()` against your order. Each pair gets mean top-five overlap, mean Spearman correlation, mean rank gap, and how many tags are shared.
+  - **Top five tags overall.**
+  - **Set-wide biggest disagreements:** `score()` against the judge, with a signed gap column.
+- On each movie, a panel **beside** the four-column table, with that movie's overlap, correlation and mean gap for each pair, and its biggest disagreements.
+
+**Choices I had to make.** Change any of them:
+1. **What gets compared.** On each movie, only the tags the judge rated that also have a `score()`. Your own order counts only over the tags you ranked that the judge also rated. Ranks are re-taken within whatever two methods share.
+2. **Ties.** Ranks break ties alphabetically, as the page already did. Spearman uses the raw values, so tied tags share a rank there.
+3. **"Top five tags overall."** I read this as the tags that most often make each method's top five across the page's movies, shown with how many movies. If you meant something else, say so.
+4. **Set-wide table length:** 25 rows, sorted by the size of the gap.
+5. **Gap sign:** `score()` rank minus judge rank. Positive means `score()` placed the tag lower than the judge did.
+
+The per-movie "biggest disagreements" table still uses the page's original cutoff, a gap of 5 or more.
+
+Have a look. Is this what you asked for, or should I change one of those five choices?
+
+**User:**
+fantastic!
+
+**Claude:**
+- 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/WRITEUP.md
+I started Improvement 3 from your own two messages: what was missing, then your full spec. Every word is yours:
+
+```
+**Improvement 3:** More analysis of the deviation etc would have been helpful. Update the results viewer so it keeps the four rankings side by side in one table and adds a comparison section on top that starts with a short overall summary across the viewed movies (noting coverage, ties, any missing manual rankings, and the top five tags overall), compares counts, my own order, and my score() against the judge—plus a quick note on score() versus my own order—using top-five overlap, rank correlation, mean rank gap, and rank gaps, and includes both a set-wide biggest-disagreements table (with a gap column) and a quick per-movie disagreement view next to the table so I can easily spot where my formula is actually helping or missing.
+```
+
+It still needs the third part: what the changed page shows that the first draft didn't. "Fantastic!" tells me you like it, but not what you can now see.
+
+What does the comparison section let you see that the first page didn't?
+
+**User:**
+the results: 
+
+<pasted_content id="e7c6">
+Results Viewer
+A disagreement is a movie-tag pair whose rank under score() and its rank in the judge's list differ by at least 5. Every list is ranked best first, with ties broken alphabetically.
+
+How the rankings compare, across the 30 movies on this page
+Summary
+Coverage. 30 movies; each is compared over the tags the judge rated that also have a score(): median 7 tags, min 1, max 39.
+Ties. 323 of 356 compared tags share their judge rating with another tag on the same movie (ratings are 1 to 5); 4 of 356 share their score(). Ranks break ties alphabetically; the rank correlation uses the values themselves, so tied tags share a rank there.
+Your own order. Missing on 20 movies (no line in the WRITEUP.md slot). Present but sharing fewer than two tags with the judge on 2: Creed (2015), 2 Fast 2 Furious (Fast and the Furious 2, The) (2003). Where present, it is compared only over the tags you ranked that the judge also rated.
+Each pair, averaged over the movies where both rank at least two shared tags
+Pair	Movies	Top-five overlap (mean, of possible)	Rank correlation (mean Spearman)	Mean rank gap	Median tags shared
+counts vs judge	29	3.62 of 4.93	0.33 (27 movies)	2.97	7
+your order vs judge	8	4.38 of 4.62	0.38 (8 movies)	1.42	5
+score() vs judge	29	3.66 of 4.93	0.28 (29 movies)	3.11	7
+score() vs your order	8	4.00 of 4.62	0.42 (8 movies)	1.33	5
+Top-five overlap: of the two methods' top five tags among the tags both rank (fewer than five when fewer are shared), how many are in both. Rank correlation: Spearman's rho between the two methods' values over the shared tags, 1 for the same order, 0 for unrelated, −1 for reversed; undefined when fewer than three tags or one method gives them all the same value. Mean rank gap: the average of |rank under one − rank under the other| over the shared tags, ranks re-taken within the shared set.
+
+The top five tags overall: the tags that most often make each method's top five
+Method	1	2	3	4	5
+counts	based on a book (5)	action (4)	atmospheric (4)	comedy (4)	funny (3)
+your order	action (2)	leonardo dicaprio (2)	plot twist (2)	romance (2)	assassin (1)
+judge	action (5)	based on a book (4)	new york city (4)	based on a true story (3)	comedy (3)
+score()	action (4)	nudity (topless) (4)	funny (3)	humorous (3)	new york city (3)
+The number after a tag is how many movies on this page have it in that method's top five.
+
+Biggest disagreements across the page, score() against the judge (top 25 by |gap|)
+Movie	Tag	score() rank	Judge rank	Gap (score() − judge)	Judge rating	score()
+Black Panther (2017)	predictable	4	34	-30	1	4.931
+Black Panther (2017)	racism	5	35	-30	1	4.825
+Knives Out (2019)	good dialogue	5	33	-28	1	11.821
+Black Panther (2017)	adventure	28	4	+24	4	0.170
+Knives Out (2019)	overrated	12	34	-22	1	1.350
+Knives Out (2019)	visually appealing	7	28	-21	2	7.617
+Passion of the Christ, The (2004)	violence	24	4	+20	5	0.149
+Black Panther (2017)	revenge	34	15	+19	3	0.161
+Knives Out (2019)	surprise ending	31	12	+19	4	0.165
+Passion of the Christ, The (2004)	overrated	5	24	-19	1	2.363
+Titanic (1997)	cinematography	29	10	+19	4	0.338
+Titanic (1997)	history	22	3	+19	5	1.714
+Black Panther (2017)	death	37	19	+18	2	0.153
+Black Panther (2017)	politics	25	7	+18	4	0.188
+Titanic (1997)	visually appealing	32	14	+18	4	0.177
+Kind Hearts and Coronets (1949)	comedy	24	7	+17	4	0.150
+Knives Out (2019)	social commentary	28	11	+17	4	0.176
+Knives Out (2019)	suspense	30	13	+17	4	0.165
+Passion of the Christ, The (2004)	based on a true story	17	1	+16	5	0.368
+Black Panther (2017)	spy	22	37	-15	1	0.198
+Kind Hearts and Coronets (1949)	dark comedy	18	3	+15	5	0.180
+Knives Out (2019)	thriller	29	14	+15	4	0.167
+Notebook, The (2004)	love story	17	2	+15	5	0.209
+Titanic (1997)	love	27	12	+15	4	0.649
+Knives Out (2019)	dialogue	8	22	-14	2	6.506
+Gap = score() rank − judge rank, with ranks taken over the tags both rank on that movie. Positive: score() put the tag lower than the judge did. Negative: score() put it higher.
+
+Passion of the Christ, The (2004) — 1,297 ratings
+#	By count	Your order	The judge's order	Your score()
+1	jesus	jesus christ	based on a true story	religion
+2	religion	jesus	religion	brutal
+3	christianity	christianity	true story	beautifully filmed
+4	jesus christ	biblical	violence	violent
+5	biblical	brutal	violent	overrated
+6	mel gibson	violent	brutal	good acting
+7	overrated	religion	controversial	controversial
+8	torture	mel gibson	gore	based on a book
+9	brutal	torture	intense	boring
+10	violent	overrated	dark	magic
+This movie, method against method
+Pair	Top-five overlap	Rank correlation	Mean rank gap
+counts vs judge	2 of 5	0.20	6.17
+your order vs judge	4 of 4	0.32	1.00
+score() vs judge	2 of 5	0.17	6.42
+score() vs your order	4 of 4	0.40	1.00
+Biggest disagreements, score() against the judge
+Tag	score() rank	Judge rank
+violence	24	4
+overrated	5	24
+based on a true story	17	1
+good acting	6	19
+magic	10	23
+true story	16	3
+beautifully filmed	3	12
+boring	9	17
+friendship	23	18
+intense	14	9
+Tags on this movie: 436 applications by 102 people (click to expand)
+Harry Potter and the Deathly Hallows: Part 2 (2011) — 4,079 ratings
+#	By count	Your order	The judge's order	Your score()
+1	magic	harry potter	based on a book	magic
+2	fantasy	magic	fantasy	fantasy
+3	based on a book	epic	magic	great cinematography
+4	epic	daniel radcliffe	adventure	epic
+5	emma watson	emma watson	fantasy world	based on a book
+6	atmospheric	alan rickman	war	atmospheric
+7	harry potter	fantasy	atmospheric	fantasy world
+8	great cinematography	based on a book	dark	great acting
+9	daniel radcliffe	atmospheric	epic	plot twist
+10	alan rickman	great cinematography	cinematography	adventure
+This movie, method against method
+Pair	Top-five overlap	Rank correlation	Mean rank gap
+counts vs judge	3 of 5	0.72	3.36
+your order vs judge	5 of 5	0.62	1.67
+score() vs judge	3 of 5	0.67	4.00
+score() vs your order	4 of 5	0.54	1.33
+Biggest disagreements, score() against the judge
+Tag	score() rank	Judge rank
+war	19	6
+great cinematography	3	13
+murder	22	15
+plot twist	9	16
+adventure	10	4
+soundtrack	15	21
+epic	4	9
+Tags on this movie: 617 applications by 102 people (click to expand)
+Knives Out (2019) — 2,533 ratings
+#	By count	Your order	The judge's order	Your score()
+1	murder mystery	detective	black comedy	mystery
+2	clever script	plot twist	dark comedy	plot twist
+3	unpredictable ending	mystery	detective	black comedy
+4	mystery	dark comedy	ensemble cast	detective
+5	black comedy	murder mystery	investigation	good dialogue
+6	plot twist	deception	murder	dark comedy
+7	detective	unpredictable ending	mystery	visually appealing
+8	whodunnit	clever script	crime	dialogue
+9	deception	whodunnit	family	ensemble cast
+10	dark comedy	black comedy	plot twist	murder
+This movie, method against method
+Pair	Top-five overlap	Rank correlation	Mean rank gap
+counts vs judge	3 of 5	0.44	9.37
+your order vs judge	5 of 5	-0.35	2.40
+score() vs judge	2 of 5	0.42	8.80
+score() vs your order	5 of 5	0.10	1.60
+Biggest disagreements, score() against the judge
+Tag	score() rank	Judge rank
+good dialogue	5	33
+overrated	12	34
+visually appealing	7	28
+surprise ending	31	12
+social commentary	28	11
+suspense	30	13
+thriller	29	14
+dialogue	8	22
+cult film	33	20
+death	34	21
+Tags on this movie: 2320 applications by 264 people (click to expand)
+Wanted (2008) — 1,885 ratings
+#	By count	Your order	The judge's order	Your score()
+1	assassin	angelina jolie	action	assassin
+2	angelina jolie	assassin	assassin	morgan freeman
+3	plot twist	action	comic book	plot twist
+4	action	brutal violence	revenge	stylish
+5	morgan freeman	morgan freeman	father-son relationship	action
+6	stylish	assassin-in-training	gore	original
+7	brutal violence	james mcavoy	morgan freeman	comic book
+8	gun fu	plot twist	stylish	murder
+9	james mcavoy	stylish	murder	father-son relationship
+10	assassin-in-training	gun fu	plot twist	twist
+This movie, method against method
+Pair	Top-five overlap	Rank correlation	Mean rank gap
+counts vs judge	2 of 5	0.42	3.14
+your order vs judge	5 of 5	0.79	0.80
+score() vs judge	2 of 5	0.29	4.14
+score() vs your order	5 of 5	0.40	1.20
+Biggest disagreements, score() against the judge
+Tag	score() rank	Judge rank
+revenge	14	4
+gore	13	6
+plot twist	3	10
+original	6	12
+morgan freeman	2	7
+Tags on this movie: 322 applications by 76 people (click to expand)
+Notebook, The (2004) — 2,509 ratings
+#	By count	Your order	The judge's order	Your score()
+1	romance	romance	based on a book	ryan gosling
+2	sentimental	romantic	love story	romance
+3	ryan gosling	sentimental	romance	sentimental
+4	rachel mcadams	ryan gosling	ryan gosling	great ending
+5	great ending	rachel mcadams	romantic	beautiful scenery
+6	predictable	sad	beautiful scenery	sad
+7	riddled with cliché	great ending	chick flick	romantic
+8	beautiful scenery	riddled with cliché	classic	predictable
+9	sad	predictable	love	chick flick
+10	romantic	beautiful scenery	sentimental	love
+This movie, method against method
+Pair	Top-five overlap	Rank correlation	Mean rank gap
+counts vs judge	2 of 5	0.35	4.74
+your order vs judge	4 of 5	0.67	1.50
+score() vs judge	2 of 5	0.38	4.84
+score() vs your order	3 of 5	0.40	2.00
+Biggest disagreements, score() against the judge
+Tag	score() rank	Judge rank
+love story	17	2
+based on a book	15	1
+sad	6	16
+great ending	4	12
+sentimental	3	10
+thought-provoking	12	19
+nudity (topless)	19	13
+predictable	8	14
+Tags on this movie: 628 applications by 149 people (click to expand)
+Titanic (1997) — 7,230 ratings
+#	By count	Your order	The judge's order	Your score()
+1	romance	love story	based on a true story	leonardo dicaprio
+2	leonardo dicaprio	romance	historical	romance
+3	love story	leonardo dicaprio	history	love story
+4	atmospheric	true story	leonardo dicaprio	historical
+5	disaster	drama	love story	bittersweet
+6	historical	kate winslet	romance	atmospheric
+7	bittersweet	bittersweet	romantic	oscar (best picture)
+8	drama	disaster	true story	true story
+9	true story	historical	bittersweet	drama
+10	kate winslet	atmospheric	cinematography	sentimental
+This movie, method against method
+Pair	Top-five overlap	Rank correlation	Mean rank gap
+counts vs judge	3 of 5	0.60	6.97
+your order vs judge	4 of 5	0.62	2.00
+score() vs judge	3 of 5	0.59	7.03
+score() vs your order	3 of 5	0.52	2.00
+Biggest disagreements, score() against the judge
+Tag	score() rank	Judge rank
+cinematography	29	10
+history	22	3
+visually appealing	32	14
+love	27	12
+oscar (best picture)	7	18
+based on a true story	11	1
+realistic	15	25
+atmospheric	6	15
+chick flick	12	21
+epic	20	11
+Tags on this movie: 1173 applications by 238 people (click to expand)
+Creed (2015) — 756 ratings
+#	By count	Your order	The judge's order	Your score()
+1	boxing	michael b. jordan	action	death
+2	rocky	boxing	drama	drama
+3	michael b. jordan	rocky	death	action
+4	finding your identity	sylvester stallone		
+5	hip hop	tessa thompson		
+6	sylvester stallone	fighting		
+7	sports	sports		
+8	fighting	finding your identity		
+9	philadelphia	philadelphia		
+10	tessa thompson	hip hop		
+This movie, method against method
+Pair	Top-five overlap	Rank correlation	Mean rank gap
+counts vs judge	3 of 3	-1.00	1.33
+your order vs judge	–	–	–
+score() vs judge	3 of 3	-0.87	1.33
+score() vs your order	–	–	–
+Biggest disagreements, score() against the judge
+Tag	score() rank	Judge rank
+Tags on this movie: 110 applications by 29 people (click to expand)
+Black Panther (2017) — 2,052 ratings
+#	By count	Your order	The judge's order	Your score()
+1	strong female characters	africa	action	marvel
+2	superhero	great villain	marvel	superhero
+3	marvel	strong female characters	superhero	social commentary
+4	social commentary	diverse cast	adventure	predictable
+5	africa	marvel	comic book	racism
+6	mcu	mcu	futuristic	comic book
+7	great costumes	great costumes	politics	sci-fi
+8	great villain	social commentary	sci-fi	feminism
+9	diverse cast	superhero	social commentary	family
+10	black	predictable	strong female lead	military
+This movie, method against method
+Pair	Top-five overlap	Rank correlation	Mean rank gap
+counts vs judge	2 of 5	0.41	8.15
+your order vs judge	4 of 4	0.63	0.50
+score() vs judge	2 of 5	0.47	8.72
+score() vs your order	4 of 4	0.80	0.50
+Biggest disagreements, score() against the judge
+Tag	score() rank	Judge rank
+predictable	4	34
+racism	5	35
+adventure	28	4
+revenge	34	15
+death	37	19
+politics	25	7
+spy	22	37
+feminism	8	21
+friendship	35	22
+futuristic	19	6
+Tags on this movie: 1731 applications by 159 people (click to expand)
+Blood Diamond (2006) — 3,425 ratings
+#	By count	Your order	The judge's order	Your score()
+1	leonardo dicaprio	civil war	corruption	leonardo dicaprio
+2	corruption	africa	leonardo dicaprio	corruption
+3	africa	journalism	war	war
+4	jennifer connelly	jennifer connelly	action	action
+5	civil war	leonardo dicaprio	brutal	politics
+6	smuggling	smuggling	violence	dark
+7	journalism	action	violent	violent
+8	action	war	dark	love story
+9	war	corruption	politics	violence
+10	slavery	slavery	thought-provoking	brutal
+This movie, method against method
+Pair	Top-five overlap	Rank correlation	Mean rank gap
+counts vs judge	4 of 5	0.70	2.00
+your order vs judge	4 of 4	-0.26	1.50
+score() vs judge	4 of 5	0.73	1.83
+score() vs your order	4 of 4	0.20	1.00
+Biggest disagreements, score() against the judge
+Tag	score() rank	Judge rank
+brutal	10	5
+Tags on this movie: 440 applications by 106 people (click to expand)
+2 Fast 2 Furious (Fast and the Furious 2, The) (2003) — 1,476 ratings
+#	By count	Your order	The judge's order	Your score()
+1	cars	paul walker	silly	silly
+2	street race	cars		
+3	paul walker	cars		
+4	eva mendes	eva mendes		
+5	crappy sequel	street race		
+6	miami	not as good as the first		
+7	not as good as the first	crappy sequel		
+8	dumb	tuning		
+9	tuning	miami		
+10	fast & furious	dumb		
+This movie, method against method
+Pair	Top-five overlap	Rank correlation	Mean rank gap
+counts vs judge	–	–	–
+your order vs judge	–	–	–
+score() vs judge	–	–	–
+score() vs your order	–	–	–
+Biggest disagreements, score() against the judge
+Tag	score() rank	Judge rank
+Tags on this movie: 95 applications by 42 people (click to expand)
+Living in Oblivion (1995) — 340 ratings
+#	By count	Your order	The judge's order	Your score()
+1	steve buscemi		satire	dreams
+2	meta-indie		cult film	nudity (topless)
+3	indie		dreams	satire
+4	independent film		love	love
+5	catherine keener		nudity (topless)	cult film
+6	movie business			
+7	behind-the-scenes			
+8	film-making			
+9	dwarf			
+10	nudity (topless)			
+This movie, method against method
+Pair	Top-five overlap	Rank correlation	Mean rank gap
+counts vs judge	5 of 5	-0.54	1.60
+your order vs judge	–	–	–
+score() vs judge	5 of 5	-0.21	2.00
+score() vs your order	–	–	–
+Biggest disagreements, score() against the judge
+Tag	score() rank	Judge rank
+Tags on this movie: 138 applications by 18 people (click to expand)
+Boxing Helena (1993) — 322 ratings
+#	By count	Your order	The judge's order	Your score()
+1	obsession		nudity (topless)	bad acting
+2	nudity (topless - notable)		thriller	horror
+3	80s		suspense	thriller
+4	erotic thriller		horror	nudity (topless)
+5	doctors		bad acting	suspense
+6	doctor			
+7	dream			
+8	kidnapping			
+9	obsessive love			
+10	unrequited love			
+This movie, method against method
+Pair	Top-five overlap	Rank correlation	Mean rank gap
+counts vs judge	5 of 5	–	2.40
+your order vs judge	–	–	–
+score() vs judge	5 of 5	-0.67	2.40
+score() vs your order	–	–	–
+Biggest disagreements, score() against the judge
+Tag	score() rank	Judge rank
+Tags on this movie: 45 applications by 15 people (click to expand)
+Apple Dumpling Gang, The (1975) — 198 ratings
+#	By count	Your order	The judge's order	Your score()
+1	disney		disney	disney
+2	acting		funny	silly
+3	dialogue		silly	dialogue
+4	funny		acting	acting
+5	over the top		dialogue	funny
+6	script			
+7	silly			
+8	bd-r			
+This movie, method against method
+Pair	Top-five overlap	Rank correlation	Mean rank gap
+counts vs judge	5 of 5	0.75	1.60
+your order vs judge	–	–	–
+score() vs judge	5 of 5	0.53	1.20
+score() vs your order	–	–	–
+Biggest disagreements, score() against the judge
+Tag	score() rank	Judge rank
+Tags on this movie: 9 applications by 4 people (click to expand)
+Metropolitan (1990) — 270 ratings
+#	By count	Your order	The judge's order	Your score()
+1	manhattan		dialogue driven	dialogue driven
+2	upper class		new york city	new york city
+3	criterion		cerebral	intelligent
+4	dialogue driven		intelligent	cerebral
+5	new york city		witty	philosophy
+6	deadpan		drama	quotable
+7	quotable dialogue		philosophy	christmas
+8	intelligent		quotable	witty
+9	literate		christmas	drama
+10	debutante			
+This movie, method against method
+Pair	Top-five overlap	Rank correlation	Mean rank gap
+counts vs judge	4 of 5	0.80	1.11
+your order vs judge	–	–	–
+score() vs judge	4 of 5	0.74	1.56
+score() vs your order	–	–	–
+Biggest disagreements, score() against the judge
+Tag	score() rank	Judge rank
+Tags on this movie: 109 applications by 19 people (click to expand)
+Friday the 13th Part VIII: Jason Takes Manhattan (1989) — 246 ratings
+#	By count	Your order	The judge's order	Your score()
+1	jason vorhees		new york city	cheesy
+2	slasher		cheesy	serial killer
+3	ridiculous		funny	high school
+4	cheesy		high school	new york city
+5	so bad it's just bad		serial killer	funny
+6	punching heads off			
+7	as bad as the title			
+8	franchise			
+9	boat			
+10	high school			
+This movie, method against method
+Pair	Top-five overlap	Rank correlation	Mean rank gap
+counts vs judge	5 of 5	0.40	1.20
+your order vs judge	–	–	–
+score() vs judge	5 of 5	0.11	2.00
+score() vs your order	–	–	–
+Biggest disagreements, score() against the judge
+Tag	score() rank	Judge rank
+Tags on this movie: 39 applications by 12 people (click to expand)
+Black Hole, The (1979) — 344 ratings
+#	By count	Your order	The judge's order	Your score()
+1	robots		space	robots
+2	bad science		space travel	bad science
+3	disney		disney	space
+4	mad scientist		robots	disney
+5	space		bad science	silly
+6	silly		silly	space travel
+7	black hole		acting	dialogue
+8	evil robot		dialogue	acting
+9	maximilian schell			
+10	space travel			
+This movie, method against method
+Pair	Top-five overlap	Rank correlation	Mean rank gap
+counts vs judge	4 of 5	0.58	1.75
+your order vs judge	–	–	–
+score() vs judge	4 of 5	0.52	2.00
+score() vs your order	–	–	–
+Biggest disagreements, score() against the judge
+Tag	score() rank	Judge rank
+Tags on this movie: 78 applications by 16 people (click to expand)
+Attack of the Killer Tomatoes! (1978) — 279 ratings
+#	By count	Your order	The judge's order	Your score()
+1	parody		cult film	parody
+2	musical		parody	musical
+3	cult film		sci-fi	cult film
+4	mad scientist		musical	bad acting
+5	sci-fi		bad acting	sci-fi
+6	funny		funny	based on a book
+7	aggression		based on a book	funny
+8	b movie			
+9	bad acting			
+10	low-budget			
+This movie, method against method
+Pair	Top-five overlap	Rank correlation	Mean rank gap
+counts vs judge	4 of 5	0.76	1.43
+your order vs judge	–	–	–
+score() vs judge	5 of 5	0.71	1.43
+score() vs your order	–	–	–
+Biggest disagreements, score() against the judge
+Tag	score() rank	Judge rank
+Tags on this movie: 25 applications by 9 people (click to expand)
+Dinner Game, The (Dîner de cons, Le) (1998) — 363 ratings
+#	By count	Your order	The judge's order	Your score()
+1	french		comedy	comedy
+2	comedy		dialogue driven	funny
+3	funny		clever	clever
+4	french film		funny	paris
+5	france		good dialogue	good dialogue
+6	based on a play		hilarious	dialogue driven
+7	thierry lhermitte		witty	good acting
+8	clever		good acting	epic
+9	unusual game		classic	witty
+10	jacques villeret		paris	hilarious
+This movie, method against method
+Pair	Top-five overlap	Rank correlation	Mean rank gap
+counts vs judge	3 of 5	0.30	2.91
+your order vs judge	–	–	–
+score() vs judge	4 of 5	0.44	2.18
+score() vs your order	–	–	–
+Biggest disagreements, score() against the judge
+Tag	score() rank	Judge rank
+paris	4	10
+Tags on this movie: 96 applications by 16 people (click to expand)
+Tora! Tora! Tora! (1970) — 339 ratings
+#	By count	Your order	The judge's order	Your score()
+1	world war ii		history	world war ii
+2	best war films		war	japan
+3	pearl harbor attack		world war ii	history
+4	wwii		japan	war
+5	japanese		military	military
+6	history			
+7	japan			
+8	accuracy			
+9	actual planes			
+10	attention to detail			
+This movie, method against method
+Pair	Top-five overlap	Rank correlation	Mean rank gap
+counts vs judge	5 of 5	0.30	1.60
+your order vs judge	–	–	–
+score() vs judge	5 of 5	0.29	1.60
+score() vs your order	–	–	–
+Biggest disagreements, score() against the judge
+Tag	score() rank	Judge rank
+Tags on this movie: 55 applications by 16 people (click to expand)
+Jeremiah Johnson (1972) — 274 ratings
+#	By count	Your order	The judge's order	Your score()
+1	atmospheric		atmospheric	atmospheric
+2	mountain man		survival	gritty
+3	wilderness		based on a book	survival
+4	mountains		gritty	based on a book
+5	survivalist		revenge	revenge
+6	culture clash			
+7	robert redford			
+8	bleak			
+9	deliberate			
+10	gritty			
+This movie, method against method
+Pair	Top-five overlap	Rank correlation	Mean rank gap
+counts vs judge	5 of 5	0.65	0.80
+your order vs judge	–	–	–
+score() vs judge	5 of 5	0.74	0.80
+score() vs your order	–	–	–
+Biggest disagreements, score() against the judge
+Tag	score() rank	Judge rank
+Tags on this movie: 106 applications by 16 people (click to expand)
+...And Justice for All (1979) — 223 ratings
+#	By count	Your order	The judge's order	Your score()
+1	al pacino		al pacino	al pacino
+2	lawyer		corruption	drama
+3	drama		drama	corruption
+4	courtroom		crime	satire
+5	justice		satire	crime
+6	lawyers		suspense	suspense
+7	courtroom drama		comedy	comedy
+8	you're out of order! pacino is great.			
+9	netflix streaming			
+10	extramarital affair			
+This movie, method against method
+Pair	Top-five overlap	Rank correlation	Mean rank gap
+counts vs judge	4 of 5	0.65	1.43
+your order vs judge	–	–	–
+score() vs judge	5 of 5	0.95	0.57
+score() vs your order	–	–	–
+Biggest disagreements, score() against the judge
+Tag	score() rank	Judge rank
+Tags on this movie: 46 applications by 17 people (click to expand)
+Prince of Tides, The (1991) — 238 ratings
+#	By count	Your order	The judge's order	Your score()
+1	psychiatrist		based on a book	gay
+2	based on a book		memory	mental illness
+3	adultery		mental illness	intense
+4	affair		rape	memory
+5	american football		gay	rape
+6	bad news		intense	new york city
+7	based on book		new york city	based on a book
+8	based on novel			
+9	beach			
+10	birthday			
+This movie, method against method
+Pair	Top-five overlap	Rank correlation	Mean rank gap
+counts vs judge	4 of 5	–	2.00
+your order vs judge	–	–	–
+score() vs judge	4 of 5	-0.29	2.57
+score() vs your order	–	–	–
+Biggest disagreements, score() against the judge
+Tag	score() rank	Judge rank
+based on a book	7	1
+Tags on this movie: 108 applications by 6 people (click to expand)
+Saving Grace (2000) — 280 ratings
+#	By count	Your order	The judge's order	Your score()
+1	marijuana		british comedy	british comedy
+2	british comedy		drugs	drugs
+3	drugs		british	england
+4	craig ferguson		comedy	british
+5	england		england	comedy
+6	hoodlum			
+7	drug dealer			
+8	british			
+9	united kingdom			
+10	weed			
+This movie, method against method
+Pair	Top-five overlap	Rank correlation	Mean rank gap
+counts vs judge	5 of 5	0.67	0.80
+your order vs judge	–	–	–
+score() vs judge	5 of 5	0.63	0.80
+score() vs your order	–	–	–
+Biggest disagreements, score() against the judge
+Tag	score() rank	Judge rank
+Tags on this movie: 32 applications by 13 people (click to expand)
+15 Minutes (2001) — 338 ratings
+#	By count	Your order	The judge's order	Your score()
+1	nudity (topless)		suspense	nudity (topless)
+2	violence		death	violence
+3	police		detective	revenge
+4	revenge		new york city	detective
+5	humorous		revenge	humorous
+6	suspense		violence	prison
+7	airport		humorous	new york city
+8	criminal		nudity (topless)	suspense
+9	death		prison	death
+10	detective			
+This movie, method against method
+Pair	Top-five overlap	Rank correlation	Mean rank gap
+counts vs judge	3 of 5	-0.14	3.33
+your order vs judge	–	–	–
+score() vs judge	2 of 5	-0.39	4.00
+score() vs your order	–	–	–
+Biggest disagreements, score() against the judge
+Tag	score() rank	Judge rank
+death	9	2
+nudity (topless)	1	8
+suspense	8	1
+Tags on this movie: 28 applications by 5 people (click to expand)
+Rio Bravo (1959) — 352 ratings
+#	By count	Your order	The judge's order	Your score()
+1	alcoholic		western	western
+2	jail		humorous	quirky
+3	john wayne		tense	murder
+4	quirky		atmospheric	humorous
+5	western		murder	tense
+6	gambler		quirky	atmospheric
+7	gun			
+8	small town			
+9	deputy			
+10	murder			
+This movie, method against method
+Pair	Top-five overlap	Rank correlation	Mean rank gap
+counts vs judge	4 of 5	0.03	2.33
+your order vs judge	–	–	–
+score() vs judge	4 of 5	0.31	2.00
+score() vs your order	–	–	–
+Biggest disagreements, score() against the judge
+Tag	score() rank	Judge rank
+Tags on this movie: 62 applications by 21 people (click to expand)
+Lion in Winter, The (1968) — 344 ratings
+#	By count	Your order	The judge's order	Your score()
+1	peter o'toole		anthony hopkins	anthony hopkins
+2	intelligent		father-son relationship	intelligent
+3	anthony hopkins		christmas	history
+4	katharine hepburn		historical	great performances
+5	history		history	historical
+6	plotting		england	christmas
+7	king henry ii		gay	father-son relationship
+8	amazing cinematography		great acting	great dialogue
+9	terrific cast		great dialogue	gay
+10	nigel terry		great performances	witty
+This movie, method against method
+Pair	Top-five overlap	Rank correlation	Mean rank gap
+counts vs judge	3 of 5	0.29	2.67
+your order vs judge	–	–	–
+score() vs judge	3 of 5	0.37	3.33
+score() vs your order	–	–	–
+Biggest disagreements, score() against the judge
+Tag	score() rank	Judge rank
+intelligent	2	11
+great performances	4	10
+england	11	6
+father-son relationship	7	2
+Tags on this movie: 166 applications by 25 people (click to expand)
+Another 48 Hrs. (1990) — 283 ratings
+#	By count	Your order	The judge's order	Your score()
+1	prison		action	prison
+2	can't remember		comedy	investigation
+3	action		crime	crime
+4	buddy		investigation	nudity (topless)
+5	comedy		nudity (topless)	action
+6	crime		prison	comedy
+7	buddy movie			
+8	nudity (topless)			
+9	blast			
+10	convict			
+This movie, method against method
+Pair	Top-five overlap	Rank correlation	Mean rank gap
+counts vs judge	4 of 5	-0.54	1.67
+your order vs judge	–	–	–
+score() vs judge	4 of 5	-0.74	2.67
+score() vs your order	–	–	–
+Biggest disagreements, score() against the judge
+Tag	score() rank	Judge rank
+prison	1	6
+Tags on this movie: 19 applications by 4 people (click to expand)
+Kissing Jessica Stein (2001) — 312 ratings
+#	By count	Your order	The judge's order	Your score()
+1	lesbian		sexuality	sexuality
+2	sexuality		gay	relationships
+3	queer		relationships	cute
+4	relationships		new york city	new york city
+5	new york city		cute	predictable
+6	cute		predictable	gay
+7	awkward			
+8	painfully awkward			
+9	predictable			
+10	literary			
+This movie, method against method
+Pair	Top-five overlap	Rank correlation	Mean rank gap
+counts vs judge	4 of 5	0.49	1.33
+your order vs judge	–	–	–
+score() vs judge	4 of 5	0.44	1.33
+score() vs your order	–	–	–
+Biggest disagreements, score() against the judge
+Tag	score() rank	Judge rank
+Tags on this movie: 57 applications by 22 people (click to expand)
+Kind Hearts and Coronets (1949) — 298 ratings
+#	By count	Your order	The judge's order	Your score()
+1	multiple roles		black comedy	serial killer
+2	alec guinness		british comedy	witty
+3	serial killer		dark comedy	black and white
+4	witty		murder	humorous
+5	ealing studios		satire	british comedy
+6	nobility		satirical	black comedy
+7	wry		comedy	based on a book
+8	black comedy		narrated	murder
+9	humorous		revenge	england
+10	black and white		serial killer	prison
+This movie, method against method
+Pair	Top-five overlap	Rank correlation	Mean rank gap
+counts vs judge	1 of 5	0.22	7.42
+your order vs judge	–	–	–
+score() vs judge	1 of 5	0.25	7.25
+score() vs your order	–	–	–
+Biggest disagreements, score() against the judge
+Tag	score() rank	Judge rank
+comedy	24	7
+dark comedy	18	3
+humorous	4	16
+revenge	21	9
+witty	2	14
+drama	23	12
+imdb top 250	12	23
+satirical	15	6
+serial killer	1	10
+based on a book	7	15
+Tags on this movie: 316 applications by 28 people (click to expand)
+Won't You Be My Neighbor? (2018) — 347 ratings
+#	By count	Your order	The judge's order	Your score()
+1	wholesome		documentary	documentary
+2	heartwarming		based on a true story	heartwarming
+3	humanity		biography	biography
+4	documentary		emotional	love
+5	biography		heartwarming	based on a true story
+6	mr. rogers neighborhood		love	emotional
+7	hope		tom hanks	tom hanks
+8	honest			
+9	love			
+10	based on a true story			
+This movie, method against method
+Pair	Top-five overlap	Rank correlation	Mean rank gap
+counts vs judge	4 of 5	0.55	1.43
+your order vs judge	–	–	–
+score() vs judge	4 of 5	0.61	1.43
+score() vs your order	–	–	–
+Biggest disagreements, score() against the judge
+Tag	score() rank	Judge rank
+Tags on this movie: 124 applications by 32 people (click to expand)
+</pasted_content id="e7c6">
+
+**Claude:**
+Thanks. I can see the page rendered correctly: the summary, the pair table, the top five overall, the set-wide table, and a panel on every movie. The reading of it is yours, though, so I won't tell you what these numbers mean or which rows matter.
+
+Improvement 3 still needs its third part, in your words: what this changed page shows you that the first draft didn't. For example, which of these could you not see before: the summary, the pair table, the set-wide disagreements, or the per-movie panels?
+
+After that come the three disagreements. The set-wide table you just pasted is sorted by the size of the gap, largest first.
+
+What does the comparison section let you see that the first page didn't?
+
+**User:**
+It shows whether score actually beats counts against the judge, --- importantly, how ties and missing manual orders skew the averages, also which tags dominate the top five overall and which exact movies and tags have the biggest rank blowouts instead of leaving us to eyeball raw lists.
+
+**Claude:**
+- 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/WRITEUP.md
+I added it to the end of Improvement 3. The only change is dropping the "---". The slot now ends:
+
+```
+... so I can easily spot where my formula is actually helping or missing. It shows whether score actually beats counts against the judge, importantly, how ties and missing manual orders skew the averages, also which tags dominate the top five overall and which exact movies and tags have the biggest rank blowouts instead of leaving us to eyeball raw lists.
+```
+
+All three improvements are now logged, and the useful/in-the-way slot is filled. The viewer changes in `results_viewer.py` and the rebuilt page aren't committed yet.
+
+Next come the three disagreements and one high-level pattern.
+
+Shall I commit and push the viewer work first?
+
+**User:**
+yes please commit and push
+
+**Claude:**
+- 🔧 `Bash` — Write the transcript, commit the viewer work, push, and check for template updates
 
 <!-- end-session: 4a573503-f8ff-45ce-b572-a0141178a24a -->
