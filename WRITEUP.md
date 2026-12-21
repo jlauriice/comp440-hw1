@@ -48,7 +48,7 @@ Code: `part2_tags.py`.
 
 **Its most misleading tag in the count-ordered list, and why it misleads:** "based on a myth" is misleading only because historians agree that the four Gospels (which depict the life of Jesus and from which this movie is based on) are ancient faith-based biographies rooted in real historical events about Jesus's life and crucifixion.
 
-**What I learned about how MovieLens collects ratings and tags, from rating and tagging my movie myself (about 100 words):** XXXX
+**What I learned about how MovieLens collects ratings and tags, from rating and tagging my movie myself (about 100 words):** I think the tags were kind of hidden. I had to scroll to get there. Overall the site is very buggy and overall the user experience is pretty bad. Putting a rating was pretty simple, it was suspicious that they thought i would rate it a 3 star just based off one question of me distributing 3 points among 6 genres/ and that was placed right under the stars for me to vote, which made me feel a bit prepersuaded.
 
 ### Up close
 
@@ -149,7 +149,7 @@ the judge put it, and what you think accounts for the gap.
 
 ## Predictions revisited
 
-**Which of my three predictions were wrong, and what I make of each miss:** XXXX
+**Which of my three predictions were wrong, and what I make of each miss:** I can't comment on number 1 bc of the lack of data, but for 2 and 3. (2) was wrong, way more people in the compact set tagged than I guessed, mostly because the dataset kept all eligible taggers and only sampled non-taggers, whereas the full data is actually way lower than my guess. (3) isn't really a miss yet, just unproven, heavy taggers clearly dominate overall and a small group can take a big slice of one movie, though one person hasn't actually taken over a single movie's list in what we've checked. (numbers from `part1_data.py`, section (b), `data/README.md`, and `part2_tags.py`, section (2))
 
 ## Part 3. What tags best describe a user?
 
