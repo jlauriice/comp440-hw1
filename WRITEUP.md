@@ -219,17 +219,17 @@ Give these to Claude the way you gave it the rest. Graded on the catch and the c
 making Claude look good or bad.
 
 **A moment where Claude was wrong or overconfident, how you caught it, and where it
-happened. Name the part and the step, so the moment can be found:** XXXX
+happened. Name the part and the step, so the moment can be found:** In session 4a573503 (Part 2, step 5, right after the judge run), Claude assumed I'd already weighed a rejected criterion and had to admit I hadn't after I asked, "when did I make this decision for the judge?"
 
-**One call where you overrode Claude, and why:** XXXX
+**One call where you overrode Claude, and why:** In Part 2, step 6, I kept my raw-counts-vs-score() pattern claim as written despite Claude flagging the overlap column and movie counts. Because the numbers on the page still backed what I saw.
 
-**What you would hand to Claude sooner next time:** XXXX
+**What you would hand to Claude sooner next time:** More concise answers hahah, I didn't enjoy having to clarify things when I said generic things.
 
-**Did Claude name the misleading tag in Part 2 step 1 before you did? What happened:** XXXX
+**Did Claude name the misleading tag in Part 2 step 1 before you did? What happened:** based on a myth for passion of christ. I named it first.
 
 **The figure. Would asking Claude "what does this show?" have produced your sentence, and what
-would have been missing from it:** XXXX
+would have been missing from it:** No—it would've just recited the counts, missing the "renaissance" and COVID framing.
 
-**Hours spent:** XXXX
+**Hours spent:** Roughly 10 hours, over a period of a month.
 
-**Anyone who helped you, or "no one":** XXXX
+**Anyone who helped you, or "no one":** No one.
