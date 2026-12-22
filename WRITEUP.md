@@ -187,7 +187,7 @@ score(user, tag) is a user's average rating across their rated movies that carry
 
 **What my score says about me: my top ten tags, and whether they describe my taste (about 100 words):**
 
-Way more cast/crew-heavy than I expected—no fantasy, adventure, epic, or good storyline at all. It's basically a Harry Potter crew bubble (davidyates, helenabonhamcarter, tomfelton, alexandredesplat, london) plus a few 2-movie overlaps (violent, africa, lovestory, orphan, sacrifice). Kinda fits my taste, just super narrow because tiny 2–4 movie counts let high ratings dominate. (top ten from `part3_users.py`, section (2))
+Way more cast/crew-heavy than I expected—no fantasy, adventure, epic, or good storyline at all. It's basically a Harry Potter crew bubble (davidyates, helenabonhamcarter, tomfelton, alexandredesplat, london) plus a few 2-movie overlaps (violent, africa, lovestory, orphan, sacrifice). Kinda fits my taste, just super narrow because tiny 2–4 movie counts let high ratings dominate. (top ten from version 1 of score(), kept as `score_v1()` in `part3_users.py`; section (2) now prints version 3)
 
 **What my user viewer shows and why I chose that (about 100 words):**
 
@@ -195,15 +195,15 @@ My viewer shows me plus the 9 heaviest raters in the dataset, each with their to
 
 **What I put in the description column for a person, and why (about 150 words):**
 
-XXXX
+Each person's description uses only their rating count and top 5 rated movies (with ratings, using the viewer's tie-break rule). It keeps hidden raw scores out of the prompt and stops the judge from echoing score(). (`part3_users.py`, section (3), `judge/users.csv`)
 
 **My criterion for people: what it asks the judge to do that the movie criterion did not (about 60 words):**
 
-XXXX
+The people criterion asks the judge to weigh consistency across multiple movies, real contrast against usual favorites, and what separates a person's taste from everyone else's. The movie criterion only checks whether a tag fits one film's premise, themes, or major cast.
 
 **The user-tag pairs I chose to judge, how many, and why those (about 100 words):**
 
-XXXX
+210 user-tag pairs across 6 people (me plus the 5 heaviest raters), with 35 tags each—15 top, 10 mid, and 10 low from the 300-tag vocabulary. Sampling across tiers stress-tests the judge on obvious favorites, middle tags, and mismatches while staying inside the budget. (`part3_users.py`, section (3), `judge/users.csv`, `judge/users_picks.csv`)
 
 **Improvement 1: what I changed in the scoring function, what the judge and the viewer showed before and after (about 150 words):**
 
