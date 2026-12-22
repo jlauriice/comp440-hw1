@@ -191,7 +191,7 @@ Way more cast/crew-heavy than I expected—no fantasy, adventure, epic, or good 
 
 **What my user viewer shows and why I chose that (about 100 words):**
 
-XXXX
+My viewer shows me plus the 9 heaviest raters in the dataset, each with their top 10 tags (score and movie count) and top 5 rated films (highest rating, then most dataset ratings to break ties). I picked heavy raters so there's actual tag overlap instead of dead ends. Showing scores next to movie counts exposes tiny-sample flukes (like 5.00 on 2 movies), and ranking high films by popularity gives a quick sanity check on whether someone's taste is mainstream or weird. (`user_results.py`, `user_results.html`)
 
 **What I put in the description column for a person, and why (about 150 words):**
 
