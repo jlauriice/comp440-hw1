@@ -7,7 +7,7 @@ summarized as one-liners.
 <!-- transcript-session: 4a573503-f8ff-45ce-b572-a0141178a24a | 2026-11-13T06:10:12.899Z -->
 ## Session `4a573503` — 2026-11-13 06:10:12
 
-*179 user turns. Tool outputs and reasoning omitted.*
+*180 user turns. Tool outputs and reasoning omitted.*
 
 **User:**
 Okay, let's start. Before we do anything. Give me a bird's eye view of this assignment. What are we doing, How will we do it, why are we doing it where are we doing it how long will we do it for
@@ -4579,5 +4579,25 @@ yes please commit and push
 
 **Claude:**
 - 🔧 `Bash` — Write the transcript, commit improvement 2, push, and check for template updates
+Committed as `Part 3 improvement 2: small-count penalty 1.5 / movies` and pushed. The template has no updates.
+
+First of the three remaining slots: **"What I put in the description column for a person, and why"**, about 150 words.
+
+The facts of what's in it: each person's rating count, then their top 5 rated films with ratings, ties going to the most-rated film in the dataset. You first asked for a tag-profile note too, then dropped it after I pointed out it would pass your score's opinion to the judge. That rejected option counts as part of the why.
+
+What did you put in the description, and why?
+
+**User:**
+Description column: Each person's description uses only their rating count and top 5 rated movies (with ratings, using the viewer's tie-break rule). It keeps hidden raw scores out of the prompt and stops the judge from echoing score().
+
+• People criterion vs. movie criterion: The people criterion asks the judge to weigh consistency across multiple movies, real contrast against usual favorites, and what separates a person's taste from everyone else's. The movie criterion only checks whether a tag fits one film's premise, themes, tone, or major cast.
+
+• Pairs judged: 210 user-tag pairs across 6 people (me plus the 5 heaviest raters), with 35 tags each—15 top, 10 mid, and 10 low from the 300-tag vocabulary. Sampling across tiers stress-tests the judge on obvious favorites, middle tags, and mismatches while staying inside the budget.
+
+**Claude:**
+- 🔧 `Bash` — Write the three slots and check what run_all still lists
+- 🔧 `Read` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/WRITEUP.md
+- 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/WRITEUP.md
+- 🔧 `Bash` — Write the transcript and show its last line
 
 <!-- end-session: 4a573503-f8ff-45ce-b572-a0141178a24a -->
