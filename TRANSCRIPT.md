@@ -7,7 +7,7 @@ summarized as one-liners.
 <!-- transcript-session: 4a573503-f8ff-45ce-b572-a0141178a24a | 2026-11-13T06:10:12.899Z -->
 ## Session `4a573503` — 2026-11-13 06:10:12
 
-*180 user turns. Tool outputs and reasoning omitted.*
+*182 user turns. Tool outputs and reasoning omitted.*
 
 **User:**
 Okay, let's start. Before we do anything. Give me a bird's eye view of this assignment. What are we doing, How will we do it, why are we doing it where are we doing it how long will we do it for
@@ -4599,5 +4599,46 @@ Description column: Each person's description uses only their rating count and t
 - 🔧 `Read` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/WRITEUP.md
 - 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/WRITEUP.md
 - 🔧 `Bash` — Write the transcript and show its last line
+I wrote all three slots with your words unchanged. I only removed the bullet markers and labels at the front, since the slot labels already say what each one is. I added source notes to the first and third:
+
+```
+**What I put in the description column...:** Each person's description uses only their rating count and top 5 rated movies (with ratings, using the viewer's tie-break rule). It keeps hidden raw scores out of the prompt and stops the judge from echoing score(). (`part3_users.py`, section (3), `judge/users.csv`)
+
+**My criterion for people...:** The people criterion asks the judge to weigh consistency across multiple movies, real contrast against usual favorites, and what separates a person's taste from everyone else's. The movie criterion only checks whether a tag fits one film's premise, themes, tone, or major cast.
+
+**The user-tag pairs I chose to judge...:** 210 user-tag pairs across 6 people (me plus the 5 heaviest raters), with 35 tags each—15 top, 10 mid, and 10 low from the 300-tag vocabulary. Sampling across tiers stress-tests the judge on obvious favorites, middle tags, and mismatches while staying inside the budget. (`part3_users.py`, section (3), `judge/users.csv`, `judge/users_picks.csv`)
+```
+
+**Part 3 checkpoint:**
+- **`run_all.py`:** nothing missing in Part 3. The only items left are Part 4's seven slots.
+- **Slots:** all nine Part 3 slots are filled. I read the section in full.
+- **Transcript:** "1 session(s) found; this session in TRANSCRIPT.md: yes."
+
+Two notes from my read-through:
+1. **Fixed a source note.** "What my score says about me" describes your **version 1** top ten, but `part3_users.py` section (2) now prints version 3. I changed its source note to say the list came from version 1, kept as `score_v1()`. That was the only change.
+2. **One word doesn't match the file.** Your criterion slot says the movie criterion checks "tone". `judge/criterion.md` doesn't mention tone. It names central plot or premise, and actors who are a defining presence. You can leave it or change it.
+
+Shall I commit this as `Part 3 done` and push, with "tone" left as it is unless you say otherwise?
+
+**User:**
+change it, should we remove it
+
+**Claude:**
+Removing it is the smallest change that makes the sentence match the file. `judge/criterion.md` asks about "a core, recognizable aspect of what the film is actually about such as its central plot or premise". It rules out vague reactions, broad labels and minor details, and it lets actors score high only when they're a defining presence. "Themes" arguably falls under "what the film is actually about". "Tone" doesn't appear anywhere.
+
+With "tone" removed, the last sentence would read:
+
+```
+The movie criterion only checks whether a tag fits one film's premise, themes, or major cast.
+```
+
+The rest is your words unchanged. Shall I make that change, then commit `Part 3 done` and push?
+
+**User:**
+yes remove it, commit and push
+
+**Claude:**
+- 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/WRITEUP.md
+- 🔧 `Bash` — Show the edited sentence, write the transcript, commit Part 3, push, and check for template updates
 
 <!-- end-session: 4a573503-f8ff-45ce-b572-a0141178a24a -->
