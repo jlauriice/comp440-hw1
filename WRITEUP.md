@@ -207,7 +207,7 @@ XXXX
 
 **Improvement 1: what I changed in the scoring function, what the judge and the viewer showed before and after (about 150 words):**
 
-XXXX
+I would shrink tiny movie counts. Use K = 5 and the person's own average rating as the prior. Yeah, it worked on my top ten rupertgrint (6) and dark (6) broke in, and london dropped from 5.00 to 4.18 but the judge numbers are a mixed bag. top got closer (diff 1.28 to 1.08), while low got worse (2.54 to 2.73, diff 1.32 to 1.51) because pulling low tags up toward my average pushes them further from the judge's 1.22. Total big misses even ticked up 103 to 104. (numbers from `part3_users.py`, sections (2) and (4), before and after; viewer `user_results.py`)
 
 **Improvement 2: the same (about 150 words):**
 

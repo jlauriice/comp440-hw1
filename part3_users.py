@@ -102,8 +102,30 @@ def carried(tags: pd.DataFrame) -> pd.DataFrame:
     return n[n.taggers >= CARRY_USERS].rename(columns={"key": "tag"})
 
 
+K = 5   # improvement 1 (student's): damping, in imaginary ratings at the person's own average
+
+
 def score(ratings: pd.DataFrame, tags: pd.DataFrame, movies: pd.DataFrame, users=(ME,)):
-    """The student's score(user, tag), version 1:
+    """The student's score(user, tag), version 2 (improvement 1): version 1's average,
+    damped toward the person's own average rating with K imaginary ratings:
+
+        (sum of their ratings on carrying movies + K * their mean rating)
+        / (number of carrying movies + K)
+
+    Same carrying rule (3+ distinct users) and the same 2-movie floor."""
+    mine = ratings[ratings.userId.isin(list(users))][["userId", "movieId", "rating"]]
+    prior = mine.groupby("userId").rating.mean().rename("prior")
+    joined = mine.merge(carried(tags)[["movieId", "tag"]], on="movieId")
+    out = (joined.groupby(["userId", "tag"])
+           .agg(total=("rating", "sum"), movies=("movieId", "nunique")).reset_index()
+           .join(prior, on="userId"))
+    out["score"] = (out.total + K * out.prior) / (out.movies + K)
+    out = out[out.movies >= MIN_MOVIES].reset_index(drop=True)
+    return out[["userId", "tag", "score", "movies"]]
+
+
+def score_v1(ratings: pd.DataFrame, tags: pd.DataFrame, movies: pd.DataFrame, users=(ME,)):
+    """The student's score(user, tag), version 1, kept for before/after:
 
         the user's average rating over their rated movies that carry the cleaned tag
         (3+ distinct users applied it), kept only when 2+ of their movies carry it.
