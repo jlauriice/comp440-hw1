@@ -211,7 +211,7 @@ I would shrink tiny movie counts. Use K = 5 and the person's own average rating 
 
 **Improvement 2: the same (about 150 words):**
 
-XXXX
+Give tags with fewer movies a small penalty so 2-movie flukes drop and tags with more movies rise. About 0.5 points lower (around 3.5 vs 4.0), shrinking smoothly as the movie count grows and no hard cutoff. 1.5 / movies (1/movies). Fades fast enough that heavy raters' high-count tags don't get dragged down much, while still knocking out the 2-movie flukes. Yooo, it actually worked—my whole top ten is 4+ movies now (rupertgrint, basedonabook, magic, all that), and big misses dropped from 104 to 89. top is still way above the judge. (numbers from `part3_users.py`, sections (2) and (4), before and after; viewer `user_results.py`)
 
 ## Part 4. Working with Claude
 

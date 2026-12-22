@@ -102,10 +102,23 @@ def carried(tags: pd.DataFrame) -> pd.DataFrame:
     return n[n.taggers >= CARRY_USERS].rename(columns={"key": "tag"})
 
 
-K = 5   # improvement 1 (student's): damping, in imaginary ratings at the person's own average
+K = 5          # improvement 1 (student's): damping, in imaginary ratings at the person's average
+PENALTY = 1.5  # improvement 2 (student's): subtract PENALTY / (movies carrying the tag)
 
 
 def score(ratings: pd.DataFrame, tags: pd.DataFrame, movies: pd.DataFrame, users=(ME,)):
+    """The student's score(user, tag), version 3 (improvement 2): version 2's damped score
+    minus a small-count penalty that fades smoothly with no cutoff:
+
+        score_v2 - PENALTY / (number of the user's movies carrying the tag)
+
+    so a 2-movie tag loses 0.75, a 6-movie tag 0.25, a 20-movie tag 0.075."""
+    out = score_v2(ratings, tags, movies, users=users)
+    out["score"] = out["score"] - PENALTY / out["movies"]
+    return out
+
+
+def score_v2(ratings: pd.DataFrame, tags: pd.DataFrame, movies: pd.DataFrame, users=(ME,)):
     """The student's score(user, tag), version 2 (improvement 1): version 1's average,
     damped toward the person's own average rating with K imaginary ratings:
 
