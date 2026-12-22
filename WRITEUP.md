@@ -160,15 +160,34 @@ and no numbering, the movieId first and the rating last, as in `296, Pulp Fictio
 
 **My 20 ratings:**
 
-XXXX
+4896, Harry Potter and the Sorcerer's Stone (a.k.a. Harry Potter and the Philosopher's Stone) (2001), 4.0
+7318, Passion of the Christ, The (2004), 5.0
+88125, Harry Potter and the Deathly Hallows: Part 2 (2011), 4.5
+207313, Knives Out (2019), 4.0
+60072, Wanted (2008), 3.5
+8533, Notebook, The (2004), 3.0
+1721, Titanic (1997), 4.0
+146656, Creed (2015), 4.0
+122906, Black Panther (2017), 4.0
+49530, Blood Diamond (2006), 5.0
+6383, 2 Fast 2 Furious (Fast and the Furious 2, The) (2003), 2.0
+79132, Inception (2010), 3.5
+5816, Harry Potter and the Chamber of Secrets (2002), 4.0
+8368, Harry Potter and the Prisoner of Azkaban (2004), 3.0
+40815, Harry Potter and the Goblet of Fire (2005), 3.0
+54001, Harry Potter and the Order of the Phoenix (2007), 4.0
+69844, Harry Potter and the Half-Blood Prince (2009), 4.5
+81834, Harry Potter and the Deathly Hallows: Part 1 (2010), 5.0
+86911, Hangover Part II, The (2011), 3.0
+102686, Hangover Part III, The (2013), 4.0
 
 **My `score(user, tag)`, in a sentence, and why I started there (about 100 words):**
 
-XXXX
+score(user, tag) is a user's average rating across their rated movies that carry that cleaned tag (3+ distinct users), keeping only tags on at least 2 of those movies. I started there because it's the cleanest baseline: Part 2 cleaning plus a 3-user floor cuts single-tagger noise, and the 2-movie cutoff stops one lucky rating from winning.
 
 **What my score says about me: my top ten tags, and whether they describe my taste (about 100 words):**
 
-XXXX
+Way more cast/crew-heavy than I expected—no fantasy, adventure, epic, or good storyline at all. It's basically a Harry Potter crew bubble (davidyates, helenabonhamcarter, tomfelton, alexandredesplat, london) plus a few 2-movie overlaps (violent, africa, lovestory, orphan, sacrifice). Kinda fits my taste, just super narrow because tiny 2–4 movie counts let high ratings dominate. (top ten from `part3_users.py`, section (2))
 
 **What my user viewer shows and why I chose that (about 100 words):**
 

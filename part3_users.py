@@ -89,18 +89,36 @@ def add_me(ratings: pd.DataFrame, mine: pd.DataFrame) -> pd.DataFrame:
 
 # ------------------------------------------------------------------- yours to write ---
 
-def score(ratings: pd.DataFrame, tags: pd.DataFrame, movies: pd.DataFrame):
-    """What tags best describe a user. This one is yours; the handout's Part 3, step 2.
+CARRY_USERS = 3   # a movie carries a cleaned tag when at least this many distinct users applied it
+MIN_MOVIES = 2    # a tag counts for a user only when at least this many of their movies carry it
 
-    Return one row per user-tag pair: userId, tag, score, higher meaning the tag describes
-    the user better. Start simply, test it on your own ratings, and improve it twice with
-    what your viewer and your judge show you."""
-    print("score(user, tag) is yours to write")
+
+def carried(tags: pd.DataFrame) -> pd.DataFrame:
+    """movieId, tag pairs where the movie carries the cleaned tag (Part 2's cleaning rule),
+    with how many distinct users applied it there."""
+    from part2_tags import clean_tags
+    t = tags.assign(key=clean_tags(tags["tag"]))
+    n = t.groupby(["movieId", "key"]).userId.nunique().rename("taggers").reset_index()
+    return n[n.taggers >= CARRY_USERS].rename(columns={"key": "tag"})
+
+
+def score(ratings: pd.DataFrame, tags: pd.DataFrame, movies: pd.DataFrame, users=(ME,)):
+    """The student's score(user, tag), version 1:
+
+        the user's average rating over their rated movies that carry the cleaned tag
+        (3+ distinct users applied it), kept only when 2+ of their movies carry it.
+
+    Computed for the given users only: joining every rating to its carried tags for all
+    23,443 users would be about 150 million rows. Returns userId, tag, score, plus the
+    helper column movies (how many of the user's movies carry the tag)."""
+    mine = ratings[ratings.userId.isin(list(users))][["userId", "movieId", "rating"]]
+    joined = mine.merge(carried(tags)[["movieId", "tag"]], on="movieId")
+    out = (joined.groupby(["userId", "tag"])
+           .agg(score=("rating", "mean"), movies=("movieId", "nunique")).reset_index())
+    return out[out.movies >= MIN_MOVIES].reset_index(drop=True)
 
 
 def part3_users(ratings, tags, movies, links):
-    print("part 3 unimplemented")  # delete this line when you start
-
     print("== (1) my ratings ==")
     mine, skipped = read_my_ratings()
     print(f'{len(mine)} rating(s) read from the "{SLOT}" slot in WRITEUP.md.')
@@ -118,7 +136,15 @@ def part3_users(ratings, tags, movies, links):
         print(f"{len(ratings):,} ratings, none of them yours yet.")
 
     print("== (2) score(user, tag) ==")
-    score(ratings, tags, movies)
+    sc = score(ratings, tags, movies)
+    print(f"  {len(sc):,} rows, {sc.userId.nunique()} distinct user(s)")
+    names = None
+    top = sc[sc.userId == ME].sort_values(["score", "movies", "tag"],
+                                          ascending=[False, False, True]).head(10)
+    print(f"  my ten best tags (userId {ME}); tag is the cleaned key:")
+    print(f"  {'tag':28s} {'score':>6} {'my movies carrying it':>22}")
+    for r in top.itertuples():
+        print(f"  {r.tag[:28]:28s} {r.score:>6.2f} {r.movies:>22}")
 
 
 if __name__ == "__main__":
