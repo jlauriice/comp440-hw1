@@ -1,3 +1,1 @@
-Placeholder. Replace all of it with your own paragraph on what makes a tag describe a
-person's taste. It is yours, it is graded, and the movie paragraph in `judge/criterion.md`
-will not do: that one is about films, and it rates tags on people badly.
+A tag describes a person's taste when it captures a real pattern in what they love or hate—not just a single film's label, a tiny overlap fluke, or broad hype. Compared to a movie criterion, it has to weigh consistency across multiple movies, real contrast against their usual favorites, and whether it actually separates their vibe from everyone else's.

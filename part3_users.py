@@ -118,6 +118,124 @@ def score(ratings: pd.DataFrame, tags: pd.DataFrame, movies: pd.DataFrame, users
     return out[out.movies >= MIN_MOVIES].reset_index(drop=True)
 
 
+JUDGED_USERS = [ME, 15875, 17035, 10202, 109606, 131116]   # the student's six
+N_TOP, N_MID, N_LOW = 15, 10, 10                             # the student's split
+N_FILMS = 5
+
+
+def description(ratings, movies, user):
+    """The student's description rule: rating count, then top 5 films with ratings, highest
+    rating first, ties to the most-rated film in the dataset, then the lower movieId."""
+    titles = movies.set_index("movieId")["title"]
+    popularity = ratings.groupby("movieId").size()
+    mine = ratings[ratings.userId == user]
+    films = (mine.assign(pop=mine.movieId.map(popularity))
+             .sort_values(["rating", "pop", "movieId"], ascending=[False, False, True])
+             .head(N_FILMS))
+    listed = "; ".join(f"{titles.get(r.movieId, r.movieId)} ({r.rating:.1f})"
+                       for r in films.itertuples())
+    return f"{len(mine):,} ratings. Top {N_FILMS} rated films: {listed}"
+
+
+def pick_tags(sc_user, vocab_by_key):
+    """The student's 15 top / 10 mid / 10 low over the user's scored vocabulary tags, in the
+    viewer's order (score, then movies carrying it, then tag). Mid is the 10 closest to the
+    middle rank. Returns vocabulary spellings, with the group each came from."""
+    v = (sc_user[sc_user.tag.isin(vocab_by_key)]
+         .sort_values(["score", "movies", "tag"], ascending=[False, False, True])
+         .reset_index(drop=True))
+    n = len(v)
+    top = list(range(min(N_TOP, n)))
+    low = [i for i in range(max(n - N_LOW, 0), n) if i not in top]
+    rest = [i for i in range(n) if i not in top and i not in low]
+    mid_rank = (n - 1) / 2
+    mid = sorted(sorted(rest, key=lambda i: (abs(i - mid_rank), i))[:N_MID])
+    groups = {i: "top" for i in top} | {i: "mid" for i in mid} | {i: "low" for i in low}
+    return [(vocab_by_key[v.tag[i]], g, v.score[i], i + 1, n) for i, g in sorted(groups.items())]
+
+
+def write_users_csv(ratings, tags, movies, path=REPO / "judge" / "users.csv"):
+    """judge/users.csv: id, description, tags (vocabulary spellings, alphabetical, '|').
+
+    Written once, from score() version 1. Once the judge has rated it, the file is kept as
+    it is, so later versions of score() are compared against the same judged pairs."""
+    if path.exists():
+        print(f"  {path.relative_to(REPO)} already exists and the judge has rated it; kept "
+              f"as it is. Delete it only to rebuild before a new judge run.")
+        return None
+    from part2_tags import key_for
+    vocab = [v.strip() for v in open(REPO / "judge" / "vocabulary.txt", encoding="utf-8")
+             if v.strip()]
+    vocab_by_key = {k: v for v, k in key_for(vocab, tags).items()}
+    sc = score(ratings, tags, movies, users=JUDGED_USERS)
+    rows, picks = [], []
+    for u in JUDGED_USERS:
+        chosen = pick_tags(sc[sc.userId == u], vocab_by_key)
+        picks += [(u, *c) for c in chosen]
+        rows.append({"id": u, "description": description(ratings, movies, u),
+                     "tags": "|".join(sorted(c[0] for c in chosen))})
+    pd.DataFrame(rows).to_csv(path, index=False)
+    picked = pd.DataFrame(picks, columns=["userId", "tag", "group", "score", "rank", "of"])
+    picked.to_csv(REPO / "judge" / "users_picks.csv", index=False)
+    print(f"  wrote {path.relative_to(REPO)}: {len(rows)} people, "
+          f"{sum(len(r['tags'].split('|')) for r in rows)} tag ratings to ask for")
+    print(picked.groupby(["userId", "group"]).size().unstack(fill_value=0).to_string())
+    return picked
+
+
+BIG_MISS = 1.5   # the student's threshold: |score - judge| at or above this is a big miss
+
+
+def compare_with_judge(ratings, tags, movies,
+                       picks_path=REPO / "judge" / "users_picks.csv",
+                       judged_path=REPO / "judge" / "ratings_users.csv"):
+    """Section (4): the student's score(user, tag) beside the judge's 1-5 rating on every
+    judged pair. Disagreement = score - judge rating (positive: score rated the tag higher).
+    Big miss: |difference| >= BIG_MISS."""
+    if not judged_path.exists():
+        print("  judge/ratings_users.csv is missing; run the judge on judge/users.csv first.")
+        return None
+    from part2_tags import key_for
+    picks = pd.read_csv(picks_path, keep_default_na=False)[["userId", "tag", "group"]]
+    # the CURRENT score() for each judged pair, so an improved score is compared fresh
+    keys = key_for(sorted(picks.tag.unique()), tags)
+    now = score(ratings, tags, movies, users=sorted(picks.userId.unique()))
+    now = now.set_index(["userId", "tag"])["score"]
+    picks["score"] = [now.get((u, keys[t]), float("nan")) for u, t in zip(picks.userId, picks.tag)]
+    unscored = int(picks.score.isna().sum())
+    judged = pd.read_csv(judged_path, keep_default_na=False).rename(
+        columns={"id": "userId", "rating": "judge"})
+    both = picks.merge(judged, on=["userId", "tag"], how="inner")
+    both["diff"] = both["score"] - both["judge"]
+    both["big_miss"] = both["diff"].abs() >= BIG_MISS
+    both.to_csv(REPO / "user_agreement.csv", index=False)
+    if unscored:
+        print(f"  {unscored} judged pair(s) have no score under the current score(); "
+              f"they are left out of the differences below.")
+        both = both.dropna(subset=["score"])
+    print(f"  {len(both)} pairs matched of {len(picks)} picked and {len(judged)} judged; "
+          f"difference = score - judge; big miss = |difference| >= {BIG_MISS}")
+    print("  -- per person --")
+    per = both.groupby("userId").agg(pairs=("diff", "size"), mean_diff=("diff", "mean"),
+                                     mean_abs_diff=("diff", lambda d: d.abs().mean()),
+                                     big_misses=("big_miss", "sum"))
+    print(per.round(2).to_string())
+    print("  -- by group (top / mid / low), all six people --")
+    grp = both.groupby("group").agg(pairs=("diff", "size"), mean_score=("score", "mean"),
+                                    mean_judge=("judge", "mean"), mean_diff=("diff", "mean"),
+                                    big_misses=("big_miss", "sum"))
+    print(grp.reindex(["top", "mid", "low"]).round(2).to_string())
+    print(f"  -- big misses, largest |difference| first --")
+    big = both[both.big_miss].assign(a=both["diff"].abs()).sort_values(
+        ["a", "userId", "tag"], ascending=[False, True, True])
+    print(f"  {'userId':>7} {'tag':26s} {'group':5s} {'score':>6} {'judge':>6} {'diff':>6}")
+    for r in big.itertuples():
+        print(f"  {r.userId:>7} {r.tag[:26]:26s} {r.group:5s} {r.score:>6.2f} {r.judge:>6} "
+              f"{r.diff:>+6.2f}")
+    print("  wrote user_agreement.csv: every judged pair with both numbers")
+    return both
+
+
 def part3_users(ratings, tags, movies, links):
     print("== (1) my ratings ==")
     mine, skipped = read_my_ratings()
@@ -138,13 +256,18 @@ def part3_users(ratings, tags, movies, links):
     print("== (2) score(user, tag) ==")
     sc = score(ratings, tags, movies)
     print(f"  {len(sc):,} rows, {sc.userId.nunique()} distinct user(s)")
-    names = None
     top = sc[sc.userId == ME].sort_values(["score", "movies", "tag"],
                                           ascending=[False, False, True]).head(10)
     print(f"  my ten best tags (userId {ME}); tag is the cleaned key:")
     print(f"  {'tag':28s} {'score':>6} {'my movies carrying it':>22}")
     for r in top.itertuples():
         print(f"  {r.tag[:28]:28s} {r.score:>6.2f} {r.movies:>22}")
+
+    print("== (3) judge/users.csv ==")
+    write_users_csv(ratings, tags, movies)
+
+    print("== (4) my score against the judge ==")
+    compare_with_judge(ratings, tags, movies)
 
 
 if __name__ == "__main__":
