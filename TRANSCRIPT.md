@@ -7,7 +7,7 @@ summarized as one-liners.
 <!-- transcript-session: 4a573503-f8ff-45ce-b572-a0141178a24a | 2026-11-13T06:10:12.899Z -->
 ## Session `4a573503` — 2026-11-13 06:10:12
 
-*147 user turns. Tool outputs and reasoning omitted.*
+*153 user turns. Tool outputs and reasoning omitted.*
 
 **User:**
 Okay, let's start. Before we do anything. Give me a bird's eye view of this assignment. What are we doing, How will we do it, why are we doing it where are we doing it how long will we do it for
@@ -3935,5 +3935,105 @@ yes
 
 **Claude:**
 - 🔧 `Bash` — Write the transcript, commit, push, and check for template updates
+The work is committed as `Part 3 steps 1 and 2: my 20 ratings and score(user, tag)` and pushed. The template has no updates.
+
+**Step 3a: your user viewer.** The handout says to use it to look at the tags of 10 users, yourself included, and to build it for *you*, the reviewer. Two decisions are yours:
+1. **Which nine other users.** There are 23,443. They could be chosen by a rule, like heavy raters, light raters, taggers, random under a seed, or people with tastes like yours. Or they could be hand-picked by some trait.
+2. **What the page shows for each person.**
+
+Start with the first: how do you want to pick the other nine?
+
+**User:**
+the raters who have rated the most in the world, it should show their id, their top tags with score and movie count, and a quick note on what they actually rated high
+
+**Claude:**
+Understood. The nine will be the users with the most ratings in **this dataset**, the compact 5 million, not the whole world. Ties are broken by lowest userId. Each person's section shows their userId, their top tags with score and movie count, and a note on what they rated high.
+
+The "what they rated high" note needs a rule, and the rule is yours. These heavy raters have rated thousands of movies. In `part1_data.py` the maximum was 3,241. Many of their ratings will tie at 5.0, so the rule has to say which films get listed. For example:
+- how many films to show;
+- which films count as "rated high": their top N, or everything at 5.0, or something else;
+- how to break ties among equal ratings: most-rated films first, most recent first, alphabetical, random under a seed, and so on.
+
+The number of top tags per person is your call too.
+
+How many top tags, and what rule for the "rated high" note?
+
+**User:**
+Top 10 tags per person. For the "rated high" note, list their top 5 films—highest rating first, then most-rated movies in the dataset to break ties.
+
+**Claude:**
+- 🔧 `Write` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/user_results.py
+- 🔧 `Bash` — Check the user viewer compiles
+I've written [user_results.py](user_results.py) to your spec, and it compiles. I haven't run it yet.
+
+- **Users:** you, plus the 9 users with the most ratings in this dataset, ties going to the lowest userId.
+- **Each person shows:** their userId, how many ratings they have, and how many tags got scored. Their top 10 tags appear with score and movie count. A "Rated high" table lists their top 5 films, highest rating first, ties going to the film with the most ratings in the dataset.
+
+I made one small call you can change: if two films tie on both rating and popularity, the lower movieId goes first.
+
+It writes `user_results.html`, and `--text` prints the same content in the terminal.
+
+These users have rated thousands of movies, so their tag lists will look very different from yours. Before I run it: what do you expect your score to give the heavy raters as their top tags?
+
+**User:**
+I expect broad genre tags like drama and classic
+
+**Claude:**
+- 🔧 `Bash` — Build the user viewer, print it, and open the page
+The user viewer is built and open: [user_results.html](user_results.html). The same content printed in the terminal:
+
+```
+userId 999999 (you): 20 ratings, 97 tags scored
+  top: london 5.00 (2), violent 5.00 (2), alexandredesplat 4.75 (2), tomfelton 4.75 (2), davidyates 4.50 (4), ...
+  rated high: Deathly Hallows: Part 1 5.0, Blood Diamond 5.0, Passion of the Christ 5.0, Half-Blood Prince 4.5, Deathly Hallows: Part 2 4.5
+
+userId 15875: 3,241 ratings, 5,096 tags scored
+  top: favorite 5.00 (2), nonlinearstoryline 5.00 (2), radicalpolitics 5.00 (2), societalcriticism 5.00 (2), swastika 5.00 (2), ...
+userId 17035: 3,060 ratings, 4,602 tags scored
+  top: nonlinearstoryline 5.00 (2), rogeravary 5.00 (2), academia 4.75 (2), coke 4.75 (2), gametheory 4.75 (2), ...
+userId 10202: 3,026 ratings, 4,598 tags scored
+  top: humphreybogart 5.00 (9), catholic 5.00 (5), christopherguest 5.00 (5), montypython 5.00 (5), oldmovie 5.00 (5), ...
+```
+
+The other six heavy raters follow the same layout. The full lists are in the page and in the terminal output above.
+
+One thing I introduced: the "Ratings in dataset" column counts your 20 ratings too. So Passion of the Christ shows 1,298 instead of 1,297. I can exclude you if you'd rather.
+
+You expected broad genre tags like drama and classic. The "Their movies carrying it" column, set against the ratings counts in each header, is worth a second look.
+
+What do you make of the page, and is it showing you what you need?
+
+**User:**
+Page looks solid and easy to scan, though the top tags are still super niche. That's the drawback raw average rewards tiny sample sizes way more than broad taste like drama or classic.
+
+**Claude:**
+That observation will matter for your improvements. Step 4 asks for two changes to the scoring function, each backed by what your viewer and judge showed. It's saved in the transcript for when we get there.
+
+First, the viewer has its own slot: **"What my user viewer shows and why I chose that"**, about 100 words. It asks for two things:
+1. What the page shows: you plus the 9 heaviest raters, their top 10 tags with score and movie count, and their top 5 films with the tie rule.
+2. **Why** you chose that design: why heavy raters, why those columns, why that tie rule for films.
+
+What does your viewer show, and why did you choose that?
+
+**User:**
+My viewer shows me plus the 9 heaviest raters in the dataset, each with their top 10 tags (score and movie count) and top 5 rated films (highest rating, then most dataset ratings to break ties). I picked heavy raters so there's actual tag overlap instead of dead ends. Showing scores next to movie counts exposes tiny-sample flukes (like 5.00 on 2 movies), and ranking high films by popularity gives a quick sanity check on whether someone's taste is mainstream or weird.
+
+**Claude:**
+- 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw1/WRITEUP.md
+I wrote it in unchanged and added the file names:
+
+```
+My viewer shows me plus the 9 heaviest raters in the dataset, each with their top 10 tags (score and movie count) and top 5 rated films (highest rating, then most dataset ratings to break ties). I picked heavy raters so there's actual tag overlap instead of dead ends. Showing scores next to movie counts exposes tiny-sample flukes (like 5.00 on 2 movies), and ranking high films by popularity gives a quick sanity check on whether someone's taste is mainstream or weird. (`user_results.py`, `user_results.html`)
+```
+
+Next is **step 3b, the judge on people**. You decide what goes in `judge/users.csv`: which people, what the description column says about each, and which tags the judge rates. You also write `judge/criterion_users.md`.
+
+Shall I commit and push the viewer first?
+
+**User:**
+yes please commit and push
+
+**Claude:**
+- 🔧 `Bash` — Commit and push the viewer, check for template updates, and look at the people-judge inputs
 
 <!-- end-session: 4a573503-f8ff-45ce-b572-a0141178a24a -->
